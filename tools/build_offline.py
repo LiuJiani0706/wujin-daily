@@ -6,6 +6,7 @@
 """
 import base64
 import io
+import json
 import pathlib
 import re
 
@@ -44,9 +45,8 @@ def main():
 
     # ---- 标题页 / 弹层 ----
     start = index_html.index("<!-- ==================== 标题页")
-    end = index_html.index("<!-- 预算 -->")
+    end = index_html.index('<script src="src/data.js">')
     title_block = index_html[start:end].strip()
-    title_block = title_block.replace('onclick="startGame()"', 'onclick="enterEditorial()"')
 
     # ---- 内页舞台 + 结算页（最新版 proto）----
     proto_html = read("proto/index.html")
@@ -56,9 +56,13 @@ def main():
 
     # ---- 标题页启动脚本（弹层、开场切换）----
     script_block = index_html.split("<script>", 1)[1]
-    start = script_block.index("// ---------- 标题页 ----------")
-    end = script_block.index("function startGame()")
-    start_js = "const $ = id => document.getElementById(id);\n\n" + script_block[start:end].rstrip()
+    start_js = script_block.split("</script>", 1)[0].strip()
+    episodes_js = read("src/episodes.js")
+    episodes_css = read("src/episodes.css")
+    intro_assets = json.dumps({
+        path.name: "data:image/webp;base64," + base64.b64encode(path.read_bytes()).decode()
+        for path in sorted((ROOT / "game_assets/intro").glob("*.webp"))
+    })
 
     # ---- 资源 ----
     print("内联资源：")
@@ -96,7 +100,7 @@ def main():
 
     extras_css = """
 /* ===== 离线整合：点击开始后才进入内页 ===== */
-#stage { display: none; }
+#stage:not(.is-active) { display: none; }
 """
 
     # ---- JS ----
@@ -105,7 +109,7 @@ def main():
     report_js = read("proto/final-report.js")
     app_js = read("proto/app.js")
     app_js, replaced = re.subn(
-        r"\n  init\(\);\n\}\)\(\);\n?$",
+        r"\n  init\(Number\([^\n]+\);\n\}\)\(\);\n?$",
         "\n  window.__startInnerGame = init;\n})();\n",
         app_js,
     )
@@ -113,13 +117,11 @@ def main():
         raise SystemExit("app.js 入口替换失败，请检查文件结尾。")
 
     bridge_js = """
-function enterEditorial() {
-  const title = document.getElementById('titleScreen');
-  title.classList.add('is-leaving');
-  setTimeout(function () { title.style.display = 'none'; }, 700);
-  document.getElementById('stage').style.display = 'block';
-  window.dispatchEvent(new Event('resize'));
-  if (window.__startInnerGame) window.__startInnerGame();
+function enterEditorial(index) {
+  document.getElementById('titleScreen').style.display = 'none';
+  const stage = document.getElementById('stage');
+  stage.classList.add('is-active');
+  window.__startInnerGame(index);
 }
 """
 
@@ -138,6 +140,7 @@ function enterEditorial() {
 {report_css}
 {title_css}
 {mobile_css}
+{episodes_css}
 {extras_css}
 </style>
 </head>
@@ -166,41 +169,9 @@ function enterEditorial() {
 {app_js}
 </script>
 
-<div id="rotateHint" aria-hidden="true">
-  <svg class="rh-phone" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="22" y="10" width="20" height="44" rx="4"></rect>
-    <line x1="28" y1="49" x2="36" y2="49"></line>
-    <path d="M50 26a18 18 0 0 1 4 11"></path>
-    <path d="M54 20v6h-6"></path>
-  </svg>
-  <div class="rh-rule"></div>
-  <div class="rh-title">请把手机横过来</div>
-  <div class="rh-sub">这张报纸是横着排的。<br>转一下屏幕，报头、正文和结算版才摊得开。</div>
-</div>
-
 <script>
-/* 手机端：首次点击时尝试进入全屏并锁定横屏（支持的浏览器生效） */
-(function () {{
-  if (!window.matchMedia || !matchMedia('(pointer: coarse)').matches) return;
-  function lockLandscape() {{
-    var root = document.documentElement;
-    try {{
-      if (root.requestFullscreen) root.requestFullscreen().catch(function () {{}});
-      else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
-    }} catch (e) {{}}
-    setTimeout(function () {{
-      try {{
-        if (screen.orientation && screen.orientation.lock) {{
-          screen.orientation.lock('landscape').catch(function () {{}});
-        }}
-      }} catch (e) {{}}
-    }}, 120);
-  }}
-  document.addEventListener('click', function once() {{
-    document.removeEventListener('click', once);
-    lockLandscape();
-  }}, {{ once: true }});
-}})();
+window.__introAssets = {intro_assets};
+{episodes_js}
 </script>
 </body>
 </html>

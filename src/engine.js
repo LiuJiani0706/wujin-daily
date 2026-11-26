@@ -28,8 +28,8 @@ const THRESHOLD_LINES = {
   "humanity-up": "阿美：读者来信里，有人问那个工人后来怎么样了。",
   "business-down": "周姨：印刷厂的工资，这个月还差一点。",
   "business-up": "周姨：广告部说，这个月不用愁了。",
-  "influence-down": "何叔：今天报摊上，没人抬头。",
-  "influence-up": "何叔：今天全城都在谈我们那条。"
+  "influence-down": "老李：今天报摊上，没人抬头。",
+  "influence-up": "老李：今天全城都在谈我们那条。"
 };
 
 const LOW_MARK = 40;

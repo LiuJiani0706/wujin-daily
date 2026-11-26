@@ -41,7 +41,7 @@ const GAME_DATA = {
               sub: "本地经济影响 · 市场与民生",
               facts: ["已停靠第 7 天 · 商会警告物价上涨", "港口吞吐量下降 23%"],
               delta: { business: 6, influence: 5, humanity: -4, economic: 6 },
-              bubble: { speaker: "何叔", text: "读者关心菜价。但远方那艘船上的药，可能就没人记得了。" }
+              bubble: { speaker: "老李", text: "读者关心菜价。但远方那艘船上的药，可能就没人记得了。" }
             },
             {
               id: "t2",
@@ -50,7 +50,7 @@ const GAME_DATA = {
               sub: "人道主义危机 · 国际视野",
               facts: ["船上载有粮食与医疗物资", "救援组织：部分物资原定送往战区医院"],
               delta: { humanity: 10, influence: 4, credibility: 3, business: -6, economic: -4, social: 6 },
-              bubble: { speaker: "何叔", text: "这条有分量。但本地读者会不会觉得，这跟我们没关系？" }
+              bubble: { speaker: "老李", text: "这条有分量。但本地读者会不会觉得，这跟我们没关系？" }
             },
             {
               id: "t3",
@@ -59,7 +59,7 @@ const GAME_DATA = {
               sub: "社会民生 · 劳工权益",
               facts: ["码头全面停工 · 三千人待业待薪", "船东与商会各执一词"],
               delta: { humanity: 8, independence: 3, influence: 5, business: -3, economic: -8 },
-              bubble: { speaker: "何叔", text: "工人题材有温度，可商会那边，明天就要来电话了。" }
+              bubble: { speaker: "老李", text: "工人题材有温度，可商会那边，明天就要来电话了。" }
             }
           ]
         },
@@ -107,7 +107,7 @@ const GAME_DATA = {
               label: "航道封锁第七天，雾津粮价面临上涨",
               style: "信息型",
               delta: { credibility: 9, influence: 2, business: -3 },
-              bubble: { speaker: "何叔", text: "五个 W 齐全，谁、在哪、什么时候，读者一眼就明白。" }
+              bubble: { speaker: "老李", text: "五个 W 齐全，谁、在哪、什么时候，读者一眼就明白。" }
             },
             {
               id: "h2",
@@ -198,7 +198,7 @@ const GAME_DATA = {
               label: "《本报印刷厂工人投票决定停工：他们要求什么》",
               angle: "自我报道",
               delta: { credibility: 8, independence: 6, influence: 6, business: -8, social: 6 },
-              bubble: { speaker: "何叔", text: "报纸报道自己的工厂，是应该的。但读者会盯着看，你是不是在替自己说话。" }
+              bubble: { speaker: "老李", text: "报纸报道自己的工厂，是应该的。但读者会盯着看，你是不是在替自己说话。" }
             },
             {
               id: "t2",
@@ -237,7 +237,7 @@ const GAME_DATA = {
               highlight: "停印的公共代价、读者的知情权",
               downplay: "工人诉求本身的正当性",
               delta: { influence: 8, business: 3, humanity: -6, social: 8 },
-              bubble: { speaker: "何叔", text: "这个框架安全，也很容易让读者站到我们这边。" }
+              bubble: { speaker: "老李", text: "这个框架安全，也很容易让读者站到我们这边。" }
             },
             {
               id: "f3",
@@ -260,7 +260,7 @@ const GAME_DATA = {
               label: "本报十二名印刷工停工  要求加薪一成五",
               style: "信息型",
               delta: { credibility: 9, influence: 2, business: -3 },
-              bubble: { speaker: "何叔", text: "五个 W 都在。虽然读者一看就知道，这是老板在写自己。" }
+              bubble: { speaker: "老李", text: "五个 W 都在。虽然读者一看就知道，这是老板在写自己。" }
             },
             {
               id: "h2",
@@ -403,7 +403,7 @@ const GAME_DATA = {
               highlight: "上报流程异常、信息压制、责任链",
               downplay: "「尚未确诊」这一事实",
               delta: { independence: 10, influence: 8, credibility: -6, business: -6, social: 10 },
-              bubble: { speaker: "何叔", text: "这个框架会有人叫好，也会有人说你在造谣。你要确定，手里的东西够。" }
+              bubble: { speaker: "老李", text: "这个框架会有人叫好，也会有人说你在造谣。你要确定，手里的东西够。" }
             },
             {
               id: "f3",
@@ -426,7 +426,7 @@ const GAME_DATA = {
               label: "第三码头二十七名工人出现同种症状  卫生局称与工作环境无关",
               style: "并列型",
               delta: { credibility: 9, influence: 1 },
-              bubble: { speaker: "何叔", text: "两个说法并列，谁也没被冤枉。就是……可能没人愿意点开。" }
+              bubble: { speaker: "老李", text: "两个说法并列，谁也没被冤枉。就是……可能没人愿意点开。" }
             },
             {
               id: "h2",

@@ -1,0 +1,14 @@
+#titleModal .modal-card { max-height: 90dvh; }
+#titleModal:has(.opening-comic) .modal-card { width: min(760px, 96vw); }
+.episode-list { display: grid; gap: 8px; }
+.episode-ticket { display: grid; gap: 4px; text-align: left; background: #f5ebd4; border: 1px solid #987b58; border-left: 4px solid #893f33; color: #34241c; padding: 12px 16px; font: inherit; cursor: pointer; }
+.episode-ticket small, .opening-comic figcaption b { color: #803027; }
+#titleModal .episode-ticket b { font-size: 21px; }
+.episode-ticket span { font-size: 16px; line-height: 1.5; }
+.opening-comic { margin: 0; }
+.opening-comic img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; background: #364453; }
+.opening-comic figcaption { padding-top: 10px; }
+#titleModal .opening-comic p { font-size: 17px; line-height: 1.65; margin: 5px 0 10px; }
+.comic-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.comic-controls button { min-height: 44px; background: #f5ebd4; border: 1px solid #987b58; color: #34241c; font: inherit; cursor: pointer; padding: 5px 12px; }
+.comic-controls button:last-child { background: #803027; color: #fff6e8; margin-left: auto; }

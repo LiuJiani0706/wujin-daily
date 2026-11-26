@@ -11,23 +11,6 @@
   var toastEl = $('#toast');
   var overlay = $('#overlay');
 
-  /* ---------------- 舞台缩放 ---------------- */
-  function fit() {
-    var s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
-    stage.style.transform = 'translate(-50%,-50%) scale(' + s + ')';
-  }
-  window.addEventListener('resize', fit);
-  fit();
-
-  /* ---------------- 图标 ---------------- */
-  var ICONS = {
-    credibility: '<svg viewBox="0 0 24 24"><path d="M4 10v4l9 4V6z"/><path d="M13 6l5-2v16l-5-2"/><path d="M4 14l1 5h3"/></svg>',
-    independence: '<svg viewBox="0 0 24 24"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>',
-    humanity: '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.5-7 9-7 9z"/></svg>',
-    business: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 9.6h4a1.6 1.6 0 0 1 0 3.2h-3a1.6 1.6 0 0 0 0 3.2h4"/></svg>',
-    influence: '<svg viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 5h11l-2.4 3.6L17 12H6"/></svg>'
-  };
-
   /* ---------------- 运行时状态 ---------------- */
   var epIndex = 0;
   var stepIndex = 0;
@@ -35,7 +18,6 @@
   var curStep = null;
   var locked = false;
   var lastHeadline = '';
-  var typeTimer = null;
   var toastTimer = null;
   var cashShown = 0;
 
@@ -65,10 +47,16 @@
   /* =========================================================
      初始化
      ========================================================= */
-  function init() {
-    // 设计稿起手数值
-    gameState.scores = { credibility: 78, independence: 62, humanity: 85, business: 51, influence: 67 };
-    gameState.cash = 80;
+  function init(index) {
+    epIndex = Number.isInteger(index) && GAME_DATA.episodes[index] ? index : 0;
+    var presets = [
+      { scores: [78, 62, 85, 51, 67], cash: 80 },
+      { scores: [76, 64, 81, 49, 69], cash: 70 },
+      { scores: [79, 65, 82, 47, 72], cash: 64 }
+    ];
+    var preset = presets[epIndex] || presets[0];
+    gameState.scores = Object.fromEntries(DIMS.map(function (key, i) { return [key, preset.scores[i]]; }));
+    gameState.cash = preset.cash;
     gameState.position = { economic: 12, social: -8 };
 
     renderStats();
@@ -77,43 +65,37 @@
     startEpisode();
   }
 
-  /* ---------------- 五维 ---------------- */
+  var SHORT_LABEL = { credibility: '公信', independence: '独立', humanity: '关怀', business: '商业', influence: '影响' };
+  var SCORE_NOTES = ['读者对报道的信任', '报社抵住外部干预的能力', '报道对当事人处境的顾及', '报纸吸引读者和广告主的能力', '报道推动公众讨论的能力'];
   function renderStats() {
-    var order = ['credibility', 'independence', 'humanity', 'business', 'influence'];
-    $('#stats').innerHTML = order.map(function (k) {
-      return '<div class="stat" data-key="' + k + '">' +
-        '<span class="ico">' + ICONS[k] + '</span>' +
-        '<span class="name">' + DIM_LABELS[k] + '</span>' +
-        '<span class="val">' + gameState.scores[k] + '</span>' +
-        '<div class="bar"><i style="width:0%"></i></div>' +
-        '</div>';
+    $('#stats').innerHTML = DIMS.map(function (key) {
+      return '<div class="stat" data-key="' + key + '" title="' + DIM_LABELS[key] + '">' +
+        '<span class="name">' + SHORT_LABEL[key] + '</span><strong class="val">' + gameState.scores[key] +
+        '</strong><span class="stat-change" aria-hidden="true"></span></div>';
     }).join('');
-
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        order.forEach(function (k, i) {
-          setTimeout(function () {
-            var el = $('.stat[data-key="' + k + '"] .bar i');
-            if (el) el.style.width = gameState.scores[k] + '%';
-          }, 160 + i * 90);
-        });
-      });
-    });
+    $('#scoreNotes').innerHTML = DIMS.map(function (key, i) {
+      return '<div><b>' + DIM_LABELS[key] + '</b>　' + SCORE_NOTES[i] + '</div>';
+    }).join('');
   }
 
+  $('#scoreHelp').onclick = function () {
+    var notes = $('#scoreNotes');
+    notes.hidden = !notes.hidden;
+    this.setAttribute('aria-expanded', String(!notes.hidden));
+  };
+
   function updateStats(before) {
-    ['credibility', 'independence', 'humanity', 'business', 'influence'].forEach(function (k) {
-      var el = $('.stat[data-key="' + k + '"]');
-      if (!el) return;
-      el.querySelector('.bar i').style.width = gameState.scores[k] + '%';
-      var val = el.querySelector('.val');
-      val.textContent = gameState.scores[k];
-      if (before && before[k] !== gameState.scores[k]) {
-        val.classList.remove('bump');
-        void val.offsetWidth;
-        val.classList.add('bump');
-        setTimeout(function () { val.classList.remove('bump'); }, 620);
-      }
+    DIMS.forEach(function (key) {
+      var cell = $('.stat[data-key="' + key + '"]');
+      var current = gameState.scores[key];
+      var delta = current - before[key];
+      var change = cell.querySelector('.stat-change');
+      cell.querySelector('.val').textContent = current;
+      if (!delta) return;
+      clearTimeout(change.timer);
+      change.textContent = (delta > 0 ? '+' : '−') + Math.abs(delta);
+      change.dataset.direction = delta > 0 ? 'up' : 'down';
+      change.timer = setTimeout(function () { change.textContent = ''; }, 2000);
     });
   }
 
@@ -157,31 +139,33 @@
 
   /* ---------------- 台词打字机 ---------------- */
   function say(text) {
-    var el = $('#line');
-    clearInterval(typeTimer);
-    el.textContent = '';
-    el.classList.add('caret');
-    var i = 0;
-    typeTimer = setInterval(function () {
-      i++;
-      el.textContent = text.slice(0, i);
-      if (i >= text.length) {
-        clearInterval(typeTimer);
-        setTimeout(function () { el.classList.remove('caret'); }, 600);
-      }
-    }, 34);
+    $('#line').textContent = text;
   }
 
-  /* =========================================================
-     流程
-     ========================================================= */
+  var TUTORIAL = {
+    topic: '头版只有一个位置。先看三条事实，再挑今天最需要被全城看见的那条。',
+    frame: '选题定了。换一个讲法，读者就会注意到不同的人和原因。',
+    headline: '标题是读者看到的第一句话。先确认它说的每个字，稿子都撑得住。',
+    reporter: '派记者前想一想：他认识谁？他能把哪些事实查实？',
+    pressure: '电话我帮你接了。稿子，得你签。'
+  };
+
   function startEpisode() {
     curEpisode = GAME_DATA.episodes[epIndex];
     stepIndex = 0;
+    curStep = null;
     lastHeadline = '';
+    $('.corner-left').textContent = curEpisode.day + ' · ' + curEpisode.time;
+    $('.corner-right').textContent = '雾津日报 · ' + curEpisode.no;
+    if (epIndex === 0) { renderStep(); return; }
+
+    panelInner.innerHTML = '<div class="step-eyebrow">今日简报</div><h2 class="step-title">' +
+      curEpisode.title + '</h2><div class="brief-copy">' + curEpisode.intro.map(function (paragraph) {
+        return '<p>' + paragraph + '</p>';
+      }).join('') + '</div><button class="btn-next">开始截稿</button>';
+    panelInner.querySelector('.btn-next').onclick = renderStep;
     syncSteps();
-    renderStep();
-    say(SAY.topic);
+    say('先看看编辑部送来的消息。');
   }
 
   function renderStep() {
@@ -198,6 +182,9 @@
       '<div class="step-eyebrow">' + eyebrow + '</div>' +
       '<h2 class="step-title">' + titleChars(title) + '</h2>' +
       '<div class="rule"></div>' +
+      (epIndex === 0 && TUTORIAL[curStep.type] ? '<p class="editor-note"><b>老李</b>　' + TUTORIAL[curStep.type] + '</p>' : '') +
+      (curStep.type === 'topic' && epIndex === 0 ? '<p class="brief-copy">一艘装着粮食与医疗物资的商船停在港外，商会担心物价上涨，码头已经停工。</p>' : '') +
+      (curStep.content ? '<p class="brief-copy">' + curStep.content + '</p>' : '') +
       '<div class="options">' + curStep.options.map(function (o, i) { return cardHTML(o, i); }).join('') + '</div>' +
       '<div class="panel-foot"><span>' + (curStep.hint || '') + '</span><span>' + (FOOT_RIGHT[curStep.type] || '') + '</span></div>';
 
@@ -208,7 +195,9 @@
       el.addEventListener('click', function () { choose(el.dataset.id); });
     });
 
-    if (SAY[curStep.type]) say(SAY[curStep.type]);
+    var lesson = epIndex === 0 && TUTORIAL[curStep.type];
+    say(lesson ? '副主编老李：' + lesson : (SAY[curStep.type] || ''));
+    if (panelInner.getBoundingClientRect().top < 0) panelInner.scrollIntoView();
     syncSteps();
   }
 
@@ -232,12 +221,6 @@
       quoteText = opt.bubble.text;
     } else if (typeof opt.bubble === 'string') {
       quoteText = opt.bubble;
-    } else if (curStep.type === 'pressure') {
-      quoteSpeaker = curStep.from || '来电';
-      quoteText = curStep.content || '';
-    } else if (curStep.type === 'twist') {
-      quoteSpeaker = '电报';
-      quoteText = curStep.content || '';
     }
 
     var facts = [];
@@ -257,7 +240,7 @@
       '<h3 class="opt-title">' + title + '</h3>' +
       '<div class="opt-sub">' + (sub || '') + '</div>' +
       '<div class="opt-body">' +
-        '<p class="opt-quote"><b>' + quoteSpeaker + '：</b>' + quoteText + '</p>' +
+        (quoteText ? '<p class="opt-quote"><b>' + quoteSpeaker + '：</b>' + quoteText + '</p>' : '') +
         (facts.length ? '<div class="opt-facts">' + facts.map(function (f) { return '<span class="opt-fact">' + f + '</span>'; }).join('') + '</div>' : '') +
       '</div>' +
       '<button class="pick"><span class="radio"></span>' + (PICK_LABEL[curStep.type] || '选择') + '</button>' +
@@ -291,6 +274,8 @@
       influence: gameState.scores.influence
     };
 
+    panelInner.querySelectorAll('.pick').forEach(function (button) { button.disabled = true; });
+
     var result = applyDelta(opt.delta);
     logChoice(curEpisode, curStep, opt, result);
 
@@ -302,11 +287,28 @@
 
     setTimeout(function () { showToast(result); }, 240);
 
-    stepIndex++;
-    setTimeout(function () {
+    function advance() {
+      stepIndex++;
       if (gameState.cash <= 0) { showStopped(); return; }
       renderStep();
-    }, 760);
+    }
+    if (epIndex === 0 && stepIndex < 4) {
+      var feedback = document.createElement('div');
+      feedback.className = 'tutorial-feedback';
+      var comment = document.createElement('p');
+      var coach = opt.bubble && typeof opt.bubble === 'object' ? opt.bubble.text : '';
+      comment.textContent = (coach || '这一项已经定了，看看这些变化，再进下一步。') +
+        ' ' + result.shown.map(function (item) {
+          return item.label + ' ' + (item.value > 0 ? '+' : '−') + Math.abs(item.value);
+        }).join(' · ');
+      var next = document.createElement('button');
+      next.className = 'btn-next';
+      next.textContent = '继续';
+      next.onclick = advance;
+      feedback.append(comment, next);
+      panelInner.querySelector('.options').after(feedback);
+      next.focus();
+    } else setTimeout(advance, 760);
   }
 
   /* ---------------- 反馈条 ---------------- */
@@ -348,43 +350,40 @@
     document.querySelectorAll('.step').forEach(function (el) { el.classList.add('done'); });
     snapshotEpisode(curEpisode);
 
-    var isLast = epIndex >= GAME_DATA.episodes.length - 1;
-    var headline = lastHeadline || (curEpisode.steps[0].options[0].label || '').replace(/[《》]/g, '');
-
-    panelInner.innerHTML =
-      '<div class="end-wrap">' +
-        '<div class="step-eyebrow">付印 · PRESS RUN</div>' +
-        '<h2 class="step-title">报纸开印了</h2>' +
-        '<div class="printed">' + headline + '</div>' +
-        '<p class="end-note">印刷机的声音隔着两层楼都能听见。你回到办公室，桌上已经堆着明天的素材。窗外的雾散了一点，港口的方向有汽笛声。</p>' +
-        '<button class="btn-next">' + (isLast ? '收工 · 看这三天的结算 →' : '进入下一期 →') + '</button>' +
-      '</div>';
-
-    $('.btn-next').addEventListener('click', function () {
+    var canContinue = epIndex + 1 < GAME_DATA.episodes.length;
+    var headline = lastHeadline || curEpisode.steps[0].options[0].label;
+    panelInner.innerHTML = '<div class="end-wrap"><div class="step-eyebrow">付印</div>' +
+      '<h2 class="step-title">报纸开印了</h2><div class="printed">' + headline + '</div>' +
+      '<div class="edition-actions"><button class="btn-next" data-report>查看本期报纸</button>' +
+      (canContinue ? '<button class="btn-next" data-continue>进入下一集</button>' : '') +
+      '<button class="btn-next" data-episodes>返回选集</button></div></div>';
+    panelInner.querySelector('[data-report]').onclick = function () { openReport(curEpisode); };
+    if (canContinue) panelInner.querySelector('[data-continue]').onclick = function () {
       epIndex++;
-      if (epIndex >= GAME_DATA.episodes.length) { showFinal(); return; }
       startEpisode();
-    });
-
+    };
+    panelInner.querySelector('[data-episodes]').onclick = returnToEpisodes;
     say('这一版，出去了。');
   }
 
   function showStopped() {
+    gameState.stopped = true;
     panelInner.innerHTML =
       '<div class="end-wrap">' +
         '<div class="step-eyebrow">停印 · STOP PRESS</div>' +
         '<h2 class="step-title">这一期没能印出来</h2>' +
         '<p class="end-note">账上已经没有钱了。纸厂的账、印刷厂的工资、记者的差旅，全都停在那里。<br><br>《雾津日报》第一次在早晨没有出现在报摊上。</p>' +
-        '<button class="btn-next">看这三天的结算 →</button>' +
+        '<button class="btn-next">查看本期报纸</button>' +
       '</div>';
-    $('.btn-next').addEventListener('click', function () { openReport(); });
+    $('.btn-next').addEventListener('click', function () { openReport(curEpisode); });
     say('机器停了。');
   }
 
-  function showFinal() {
-    say('三天，就这么过去了。');
-    openReport();
+  function returnToEpisodes() {
+    if (window.__startInnerGame) location.search = '?episodes';
+    else location.href = '../index.html?episodes';
   }
+  window.returnToEpisodes = returnToEpisodes;
 
   /* =========================================================
      工具按钮 / 日志
@@ -394,7 +393,7 @@
   });
 
   $('#btnSetting').addEventListener('click', function () {
-    notify('<span class="toast-line">设置面板尚未开放。</span>');
+    returnToEpisodes();
   });
 
   $('#btnLog').addEventListener('click', function () {
@@ -419,5 +418,5 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeOverlay(); });
 
   /* ---------------- go ---------------- */
-  init();
+  init(Number(new URLSearchParams(location.search).get('episode')) - 1);
 })();

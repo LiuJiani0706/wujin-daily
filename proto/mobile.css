@@ -1,63 +1,98 @@
-/* =========================================================
-   手机端：保留 1600×900 / 1920×1080 桌面版式，只做两件事
-   1. 竖屏时盖一层「请横屏」提示
-   2. 横屏时按原有缩放逻辑铺满屏幕
-   ========================================================= */
-
+/* Reading layout: actual type sizes, with a continuous page on narrow screens. */
 #rotateHint { display: none; }
-
-@media (max-width: 900px) and (orientation: portrait) {
-  #rotateHint {
-    display: flex;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 18px;
-    padding: 32px 28px;
-    text-align: center;
-    background:
-      radial-gradient(circle at 50% 42%, rgba(214,164,98,.16), transparent 62%),
-      #120c08;
-    color: #f2e4c8;
-    font-family: "Songti SC", "Noto Serif SC", serif;
-    -webkit-tap-highlight-color: transparent;
-  }
-  #rotateHint .rh-phone {
-    width: 74px;
-    height: 74px;
-    color: #d8a55e;
-    animation: rh-turn 2.6s ease-in-out infinite;
-  }
-  #rotateHint .rh-title {
-    font-size: 20px;
-    letter-spacing: .22em;
-    text-indent: .22em;
-  }
-  #rotateHint .rh-sub {
-    font-size: 13px;
-    line-height: 1.9;
-    color: #b9a689;
-    letter-spacing: .06em;
-    max-width: 260px;
-  }
-  #rotateHint .rh-rule {
-    width: 54px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, #8a6b41, transparent);
-  }
+html, body { height: auto; min-height: 100%; overflow: auto; }
+#stage {
+  position: relative; inset: auto; width: min(1180px, 100%); height: auto;
+  min-height: 100dvh; margin: auto; padding: 24px clamp(12px, 4vw, 50px);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(155px, 20%);
+  gap: 16px; align-content: start; align-items: start; isolation: isolate;
+}
+#stage::after { display: none; }
+#stage .bg, #stage .bg-shade, #stage .grain { z-index: -1; }
+.corner-left { display: none; }
+.corner-right { position: static; order: 0; grid-column: 1 / -1; font-size: 14px; }
+.left-col { display: none; }
+.panel, .right-col, .dialogue, .steps, .tools { position: relative; inset: auto; width: auto; height: auto; }
+.panel { grid-column: 1; grid-row: 3 / span 3; background: #f4ead2; filter: none; border: 1px solid #9c7955; }
+.sheet { display: none; }
+.panel-inner { position: relative; inset: auto; overflow: visible; padding: clamp(14px, 3vw, 30px); }
+.score-strip { display: flex; gap: 8px; align-items: stretch; padding: 8px 12px; background: #e6d7b6; border-bottom: 1px solid #ab8964; }
+.stats { flex: 1; display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; }
+.stat, .stat:hover { display: flex; gap: 5px; border: 0; padding: 4px 0; background: none; box-shadow: none; transform: none; white-space: nowrap; }
+.stat .name, .stat .val { font-size: 15px; letter-spacing: 0; min-width: 0; }
+.stat-change { font: bold 13px system-ui, sans-serif; color: #275137; }
+.stat-change[data-direction="down"] { color: #8b3027; }
+#scoreHelp { align-self: center; min-width: 32px; min-height: 32px; border: 1px solid #9c7955; background: #f4ead2; color: #38261c; font: bold 17px Georgia, serif; cursor: pointer; }
+#scoreNotes { padding: 8px 14px; font-size: 15px; color: #3e2519; line-height: 1.7; }
+.step-title { font-size: clamp(24px, 4vw, 36px); }
+.options { flex: none; gap: 12px; }
+.options .opt { padding: 12px; border: 1px solid #b69773; background: #fbf4e4; }
+.opt .opt-title { font-size: clamp(18px, 2vw, 22px); line-height: 1.45; }
+.opt .opt-sub, .opt .opt-quote, .opt .opt-fact, .panel-foot, .brief-copy, .editor-note, .tutorial-feedback { font-size: 16px; line-height: 1.65; }
+.panel-foot { flex-wrap: wrap; }
+.panel-foot span:first-child, .panel-foot span:last-child { white-space: normal; }
+.panel-foot span:last-child { display: none; }
+.editor-note, .tutorial-feedback { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid #8a392e; background: #eadbbd; }
+.tutorial-feedback p { margin: 0 0 8px; }
+.pick, .btn-next { min-height: 44px; font-size: 16px; }
+.edition-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.edition-actions .btn-next { margin-top: 8px; }
+.right-col { grid-column: 2; grid-row: 3; }
+.money-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.money-row .cash { min-width: 0; }
+.right-col .portrait-card, .right-col .compass { display: none; }
+.dialogue { grid-column: 2; grid-row: 4; clip-path: none; padding: 10px; }
+.dialogue .avatar { display: none; }
+.dialogue .line { font-size: 16px; line-height: 1.6; }
+#stage:has(.editor-note) .dialogue { visibility: hidden; }
+.steps { grid-column: 1 / -1; grid-row: 2; padding: 0; justify-self: stretch; display: flex; justify-content: space-between; gap: 4px; }
+.steps .step { min-width: 0; }
+.tools { grid-column: 2; grid-row: 5; display: flex; flex-wrap: wrap; gap: 5px; }
+.tools .tool { min-height: 44px; }
+.toast { position: fixed; top: auto; bottom: 12px; max-width: calc(100% - 24px); white-space: normal; width: max-content; }
+@media (max-width: 800px) {
+  #stage { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+  #stage > .bg, #stage > .bg-shade, #stage > .grain { position: absolute; }
+  .corner-right { order: 0; }
+  .right-col { order: 1; width: 100%; }
+  .steps { order: 2; width: 100%; }
+  .panel { order: 3; width: 100%; }
+  .dialogue { display: none; }
+  .tools { order: 4; }
+  .options { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #stage *, #reportLayer * { animation-duration: 0.001ms !important; animation-delay: 0ms !important; }
 }
 
-@keyframes rh-turn {
-  0%, 18%   { transform: rotate(0deg); }
-  50%, 68%  { transform: rotate(90deg); }
-  100%      { transform: rotate(0deg); }
+/* The edition itself can scroll without shrinking text or charts. */
+#reportLayer { overflow: auto; }
+#rlStage { position: relative; inset: auto; width: min(1040px, 100%); height: auto; margin: auto; transform: none; padding: 16px; display: grid; gap: 12px; overflow: hidden; }
+#reportLayer .rl-topbar, #reportLayer .rl-paper, #reportLayer .rl-replay,
+#reportLayer .rl-bubble, #reportLayer .rl-tools, #reportLayer .rl-cash, #reportLayer .rl-rail {
+  position: relative; inset: auto; width: auto; height: auto;
 }
-
-/* 横屏手机：贴边安全区，避免刘海与底部手势条压住报头/按钮 */
-@media (max-height: 520px) and (orientation: landscape) and (pointer: coarse) {
-  body { overscroll-behavior: none; }
-  .title-meta { padding-top: env(safe-area-inset-top); }
-}
+#reportLayer .rl-masthead, #reportLayer .rl-boss, #reportLayer .rl-sealpad, #reportLayer .rl-hairline { display: none; }
+#reportLayer .rl-paper { order: 1; background: #f4ead2; color: #34241c; }
+#reportLayer .rl-face { display: none; }
+#reportLayer .rl-inner { position: relative; padding: clamp(14px, 4vw, 30px); }
+#reportLayer .rl-inner h1 { font-size: clamp(25px, 6vw, 45px); line-height: 1.3; }
+#reportLayer .rl-desc, #reportLayer .rl-foot, #reportLayer .rl-cap, #reportLayer .rl-day .act { font-size: 16px; line-height: 1.5; }
+#reportLayer .rl-charts { display: flex; flex-wrap: wrap; gap: 12px; }
+#reportLayer .rl-chart { flex: 1 1 280px; min-width: 0; width: auto; height: auto; }
+#reportLayer .rl-chart svg { display: block; width: 100%; height: auto; }
+#reportLayer .rl-rail { order: 2; display: flex; flex-wrap: wrap; gap: 4px; }
+#reportLayer .rl-stat { flex: 1 1 134px; height: auto; }
+#reportLayer .rl-cash, #reportLayer .rl-bubble, #reportLayer .rl-replay, #reportLayer .rl-tools { order: 3; }
+#reportLayer .rl-tools { flex-wrap: wrap; }
+#reportLayer .rl-replay { display: block; }
+#reportLayer .rl-day { width: auto; height: auto; }
+#reportLayer .rl-bubble { padding-bottom: 12px; }
+#reportLayer .rl-btn-close { position: relative; order: 4; width: fit-content; min-height: 44px; padding: 8px 14px; cursor: pointer; font: inherit; color: #38261c; background: #f4ead2; border: 1px solid #9c7955; }
+#reportLayer .rl-bg { inset: 0; animation: none; }
+#reportLayer .rl-topbar, #reportLayer .rl-rank, #reportLayer .rl-foot { flex-wrap: wrap; gap: 8px; }
+#reportLayer .rl-rank .nm { font-size: clamp(28px, 6vw, 54px); }
+#reportLayer .rl-replay::before { display: none; }
+#reportLayer .rl-day, #reportLayer .rl-bubble { transform: none; }
+#reportLayer .rl-day .fb { white-space: normal; font-size: 15px; }
+#reportLayer .rl-chart + .rl-chart { border-left: none; }

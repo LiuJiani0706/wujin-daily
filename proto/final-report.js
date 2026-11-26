@@ -129,33 +129,21 @@
   }
 
   /* ---------------- 三天里最关键的一步 ---------------- */
-  function drawDays(gs) {
-    var log = gs.choiceLog || [];
-    var snaps = gs.snapshots || [];
-    var html = GAME_DATA.episodes.map(function (ep, i) {
-      var items = log.filter(function (c) { return c.episode === ep.no; });
-      var last = items[0];
-      items.forEach(function (c) {
-        if (impact(c) >= impact(last)) last = c;
-      });
-      var snap = snaps[i];
-      if (!items.length) {
-        return '<div class="rl-day rl-chip void">' +
-          '<div class="no">' + ep.no + '</div>' +
-          '<div class="act">这一期没能付印。</div>' +
-          '<div class="fb">' + (gs.stopped ? '账上没钱了' : '三天没走完') + '</div></div>';
-      }
-      var scene = (snap && snap.title) || ep.title || '';
-      return '<div class="rl-day rl-chip">' +
-        '<div class="no">' + ep.no + (scene ? ' · ' + scene : '') + '</div>' +
-        '<div class="act">' + last.label + '</div>' +
-        '<div class="fb">' + (last.thresholdLine || last.toast || '这一版，什么也没有改变。') + '</div></div>';
-    }).join('');
-    document.getElementById('rlDays').innerHTML = html;
+  function drawDays(gs, episode) {
+    var items = (gs.choiceLog || []).filter(function (c) { return c.episode === episode.no; });
+    var last = items.reduce(function (best, item) {
+      return !best || impact(item) >= impact(best) ? item : best;
+    }, null);
+    document.getElementById('rlDays').innerHTML = last ? '<div class="rl-day rl-chip">' +
+      '<div class="no">' + episode.no + ' · ' + episode.title + '</div>' +
+      '<div class="act">' + last.label + '</div>' +
+      '<div class="fb">' + (last.thresholdLine || last.toast || '这一版，什么也没有改变。') + '</div></div>' : '';
   }
 
   /* ---------------- 主渲染 ---------------- */
-  function render(gs) {
+  var currentEpisode;
+  function render(gs, episode) {
+    episode = episode || currentEpisode || GAME_DATA.episodes[0];
     gs = gs || window.gameState;
     if (!gs) return;
 
@@ -171,7 +159,7 @@
     var centered = Math.abs(e) < 20 && Math.abs(s) < 20;
     var moneyText = money(gs.cash * 155);
     var stopped = !!gs.stopped;
-    var signed = (gs.choiceLog || []).length;
+    var signed = (gs.choiceLog || []).filter(function (entry) { return entry.episode === episode.no; }).length;
 
     document.getElementById('rlRankName').textContent = title;
     document.getElementById('rlRankSub').textContent = centered ? '四轴居中'
@@ -181,9 +169,9 @@
 
     document.getElementById('rlCashNum').textContent = moneyText;
     document.getElementById('rlSeal').innerHTML = stopped ? '停<br>印' : '已<br>付印';
-    document.getElementById('rlIssue').textContent = '第 112 年 · 第 1 期 · ' + (stopped ? '未能付印' : '已付印');
+    document.getElementById('rlIssue').textContent = '雾津日报 · ' + episode.no + ' · ' + (stopped ? '未能付印' : '已付印');
     document.getElementById('rlFootLeft').textContent =
-      (stopped ? '两天半' : '三天') + ' · ' + signed + ' 次签字 · 停印 ' + (stopped ? 1 : 0) + ' 次';
+      episode.no + ' · ' + signed + ' 次签字 · 停印 ' + (stopped ? 1 : 0) + ' 次';
 
     var best = DIMS[0], worst = DIMS[0];
     DIMS.forEach(function (d) {
@@ -201,15 +189,10 @@
     drawRail(gs);
     drawRadar(gs);
     drawQuad(gs);
-    drawDays(gs);
+    drawDays(gs, episode);
   }
 
   /* ---------------- 舞台缩放 ---------------- */
-  function fit() {
-    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-    stage.style.setProperty('--rls', s);
-  }
-
   /* ---------------- 名片 / 分享 ---------------- */
   function summary() {
     var gs = window.gameState || {};
@@ -219,7 +202,7 @@
       '\n公信 ' + scores.credibility + ' · 独立 ' + scores.independence +
       ' · 人文 ' + scores.humanity + ' · 商业 ' + scores.business +
       ' · 影响 ' + scores.influence +
-      '\n账上 ' + money((gs.cash || 0) * 155) + ' 元，三天 ' + ((gs.choiceLog || []).length) + ' 次签字。';
+      '\n账上 ' + money((gs.cash || 0) * 155) + ' 元。本期 ' + (gs.choiceLog || []).filter(function (entry) { return entry.episode === currentEpisode.no; }).length + ' 次签字。';
   }
 
   function flash(btn, text) {
@@ -252,8 +235,10 @@
     });
 
     btnAgain.addEventListener('click', function () {
-      location.reload();
+      window.returnToEpisodes();
     });
+
+    document.getElementById('rlBtnClose').onclick = close;
 
     btnShare.addEventListener('click', function () {
       var text = summary();
@@ -265,10 +250,11 @@
     });
   }
 
-  function open() {
+  function open(episode) {
+    currentEpisode = episode;
     layer.classList.add('open');
-    render(window.gameState);
-    fit();
+    render(window.gameState, episode);
+    layer.scrollTop = 0;
   }
 
   function close() {
@@ -279,9 +265,7 @@
     layer = document.getElementById('reportLayer');
     stage = document.getElementById('rlStage');
     if (!layer || !stage) return;
-    window.addEventListener('resize', fit);
     bind();
-    fit();
   });
 
   window.openReport = open;

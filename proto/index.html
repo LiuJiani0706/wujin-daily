@@ -35,12 +35,14 @@
       <div class="mh-en">WUJIN&nbsp;DAILY</div>
       <div class="mh-rule bottom"></div>
     </div>
-    <div class="stats" id="stats"></div>
+
   </aside>
 
   <!-- ============ 中：主面板 ============ -->
   <section class="panel">
     <div class="sheet"></div>
+    <div class="score-strip"><div class="stats" id="stats"></div><button id="scoreHelp" type="button" aria-label="指标说明" aria-expanded="false">?</button></div>
+    <div id="scoreNotes" hidden></div>
     <div class="panel-inner" id="panelInner"></div>
   </section>
 
@@ -96,7 +98,7 @@
     </button>
     <button class="tool" id="btnSetting">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
-      <span>设置</span>
+      <span>选集</span>
     </button>
     <button class="tool" id="btnLog">
       <svg viewBox="0 0 24 24"><path d="M5 3h12a2 2 0 0 1 2 2v16H7a2 2 0 0 1-2-2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
@@ -197,7 +199,7 @@
         </div>
 
         <div class="rl-foot">
-          <span id="rlFootLeft">三天 · 十八次签字 · 停印 0 次</span>
+          <span id="rlFootLeft">本期编辑记录</span>
           <span>这一局没有标准答案，只有代价</span>
         </div>
       </div>
@@ -220,7 +222,7 @@
       <button class="rl-tool" id="rlBtnAgain">
         <span class="rl-chip"></span>
         <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.4 5.7"/><path d="M4 20v-5h5"/></svg>
-        <span class="lb">再当一天</span>
+        <span class="lb">返回选集</span>
       </button>
       <button class="rl-tool" id="rlBtnShare">
         <span class="rl-chip"></span>
@@ -228,6 +230,7 @@
         <span class="lb">分享</span>
       </button>
     </div>
+    <button class="rl-btn-close" id="rlBtnClose">返回编辑台</button>
   </div>
 </div>
 
