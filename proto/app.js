@@ -183,12 +183,21 @@
       '<h2 class="step-title">' + titleChars(title) + '</h2>' +
       '<div class="rule"></div>' +
       (epIndex === 0 && TUTORIAL[curStep.type] ? '<p class="editor-note"><b>老李</b>　' + TUTORIAL[curStep.type] + '</p>' : '') +
-      (curStep.content ? '<p class="brief-copy">' + curStep.content + '</p>' : '') +
+      (curStep.content ? '<button class="open-brief" type="button">' +
+        (curStep.from ? curStep.from + ' · ' : '') + '查看完整消息</button>' : '') +
       '<div class="options">' + curStep.options.map(function (o, i) { return cardHTML(o, i); }).join('') + '</div>' +
       (curStep.hint ? '<p class="step-hint">' + curStep.hint + '</p>' : '');
 
     void panelInner.offsetWidth;
     panelInner.classList.add('in');
+
+    var brief = panelInner.querySelector('.open-brief');
+    if (brief) brief.onclick = function () {
+      var dialog = $('#draftDialog');
+      dialog.querySelector('h3').textContent = curStep.from || '编辑部收到的消息';
+      dialog.querySelector('.draft-copy').textContent = curStep.content;
+      dialog.showModal();
+    };
 
     panelInner.querySelectorAll('.opt').forEach(function (el) {
       el.querySelector('.pick').onclick = function () { choose(el.dataset.id); };
