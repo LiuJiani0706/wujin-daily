@@ -164,3 +164,10 @@ html:has(#stage), body:has(#stage) { overflow: hidden; }
 }
 #stage .open-brief { align-self: start; border: 1px solid #ad8968; background: #eadbbd; color: #5a3428; padding: 4px 8px; min-height: 32px; font: inherit; font-size: 14px; cursor: pointer; }
 #draftDialog .draft-copy { font-size: 17px; line-height: 1.65; }
+#stage .opt-title { min-height: 0; }
+@media (max-width: 800px) and (orientation: portrait) {
+  #stage .options:has(.opt:nth-child(4)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  #stage .options:has(.opt:nth-child(4)) .opt { display: flex; }
+  #stage .options:has(.opt:nth-child(4)) .opt-tab { display: none; }
+  #stage .options:has(.opt:nth-child(4)) .draft-actions { align-self: stretch; flex-direction: row; margin-top: auto; }
+}
