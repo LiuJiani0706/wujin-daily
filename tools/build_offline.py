@@ -69,15 +69,9 @@ def main():
     office_uri = image_uri(ROOT / "game_assets/background/editorial_office.jpg", 1800, 76)
     panel_uri = image_uri(ROOT / "proto/assets/panel.jpg", 1400, 78)
     portrait_uri = image_uri(ROOT / "game_assets/portrait/boss_elderly.jpg", 1000, 78)
-    logo_uri = image_uri(ROOT / "game_assets/masthead/logo_classic_trim.png", 1200)
     report_logo_uri = image_uri(ROOT / "proto/assets/report-logo.png", 900)
     cutout_uri = image_uri(ROOT / "proto/assets/portrait_cutout.png", 720)
 
-    title_block = title_block.replace(
-        "game_assets/masthead/logo_classic_trim.png", logo_uri
-    ).replace(
-        "game_assets/portrait/boss_elderly.jpg", portrait_uri
-    )
     stage_block = stage_block.replace("assets/portrait.jpg", portrait_uri)
     report_block = report_block.replace("assets/report-logo.png", report_logo_uri)
     report_block = report_block.replace("assets/portrait_cutout.png", cutout_uri)
@@ -92,10 +86,6 @@ def main():
     report_css = report_css.replace("url(assets/panel.jpg)", "var(--asset-panel)")
 
     title_css = read("src/title.css")
-    title_css = title_css.replace(
-        'url("../game_assets/background/editorial_office.jpg")', "var(--asset-office)"
-    )
-
     mobile_css = read("proto/mobile.css")
 
     extras_css = """

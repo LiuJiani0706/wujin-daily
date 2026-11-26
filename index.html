@@ -11,55 +11,27 @@
 
   <!-- ==================== 标题页 ==================== -->
   <section class="title-screen" id="titleScreen" aria-label="雾津日报 · 开始页面">
-    <div class="title-bg" aria-hidden="true"></div>
-    <div class="title-grain" aria-hidden="true"></div>
-
-    <!-- 顶部元信息 -->
-    <div class="title-meta">
-      <span>民国十三年</span><i></i>
-      <span>雾津市</span><i></i>
-      <span>创刊第一一二年</span>
-    </div>
-
-    <!-- 主视觉 -->
-    <div class="title-stage">
-      <div class="masthead-card">
-        <img class="masthead-logo" src="game_assets/masthead/logo_classic_trim.png" alt="雾津日报">
+    <header class="front-masthead">
+      <div><strong>雾津日报</strong><span>WUJIN DAILY</span></div>
+      <p>民国十三年 · 雾津市</p>
+    </header>
+    <div class="front-feature">
+      <div class="front-copy">
+        <h1>报老板不好当</h1>
+        <p>你临危接下《雾津日报》。截稿前，决定什么能登上头版，又有谁会被留在版面之外。</p>
+        <nav aria-label="游戏入口">
+          <button class="front-play" type="button" onclick="openEpisodePicker()">选集 <span aria-hidden="true">→</span></button>
+          <button class="front-link" type="button" onclick="openTitleModal('howto')">玩法说明</button>
+        </nav>
       </div>
-
-      <h1 class="game-title">报老板不好当</h1>
-      <p class="game-subtitle">这座城每天发生很多事，但只有你，能决定明天的人们会读到什么。</p>
-
-      <nav class="title-actions">
-        <button class="title-btn primary" onclick="openEpisodePicker()">选集</button>
-        <button class="title-btn ghost" onclick="openTitleModal('howto')">玩法说明</button>
-        <button class="title-btn ghost" onclick="openTitleModal('credits')">制作名单</button>
-      </nav>
+      <figure class="front-picture">
+        <img id="frontHarbor" src="game_assets/intro/01-harbor.webp" alt="雾津港外，货轮在薄雾中等待通航">
+        <figcaption>雾津港外 · 航道封锁第七天</figcaption>
+      </figure>
     </div>
-
-    <!-- 右侧立绘 -->
-    <div class="title-portrait" aria-hidden="true">
-      <img src="game_assets/portrait/boss_elderly.jpg" alt="">
-    </div>
-
-    <!-- 页脚 -->
-    <footer class="title-footer">
-      <div class="title-foot-left">
-        <span>互动叙事</span><i>·</i>
-        <span>新闻伦理</span><i>·</i>
-        <span>约 15 分钟</span><i>·</i>
-        <span>建议戴耳机</span>
-      </div>
-      <div class="title-foot-right">
-        <button class="icon-btn" id="soundBtn" aria-pressed="false" aria-label="声音开关" onclick="toggleSound()">
-          <svg class="icon-sound" viewBox="0 0 24 24"><path d="M4 9v6h3.5L13 19V5L7.5 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
-          <svg class="icon-muted" viewBox="0 0 24 24"><path d="M4 9v6h3.5L13 19V5L7.5 9z"/><path d="M17 9.5l4 5M21 9.5l-4 5"/></svg>
-        </button>
-        <button class="icon-btn" aria-label="玩法说明" onclick="openTitleModal('howto')">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
-        </button>
-        <span class="title-ver">v4.1</span>
-      </div>
+    <footer class="front-footer">
+      <span>互动叙事 · 新闻伦理</span>
+      <button class="front-link" type="button" onclick="openTitleModal('credits')">制作名单</button>
     </footer>
   </section>
 
@@ -111,13 +83,9 @@
 
     function closeTitleModal() {
       const modal = $("titleModal");
+      window.stopOpening?.();
       modal.classList.remove("open");
       modal.setAttribute("aria-hidden", "true");
-    }
-
-    function toggleSound() {
-      const btn = $("soundBtn");
-      btn.setAttribute("aria-pressed", btn.getAttribute("aria-pressed") === "true" ? "false" : "true");
     }
 
     $("titleModal").addEventListener("click", e => {

@@ -90,12 +90,13 @@
     <div class="step" data-step="4"><span class="num">5</span><span class="cap">付印</span></div>
   </nav>
 
+  <dialog id="draftDialog" aria-labelledby="draftTitle">
+    <h3 id="draftTitle"></h3><div class="draft-copy"></div>
+    <form method="dialog"><button type="submit">返回编辑台</button></form>
+  </dialog>
+
   <!-- ============ 右下工具 ============ -->
   <div class="tools">
-    <button class="tool" id="btnSave">
-      <svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 4v6h8V4"/><path d="M8 20v-6h8v6"/></svg>
-      <span>存档</span>
-    </button>
     <button class="tool" id="btnSetting">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
       <span>选集</span>

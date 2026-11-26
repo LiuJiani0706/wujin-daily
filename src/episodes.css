@@ -12,3 +12,18 @@
 .comic-controls { display: flex; flex-wrap: wrap; gap: 8px; }
 .comic-controls button { min-height: 44px; background: #f5ebd4; border: 1px solid #987b58; color: #34241c; font: inherit; cursor: pointer; padding: 5px 12px; }
 .comic-controls button:last-child { background: #803027; color: #fff6e8; margin-left: auto; }
+#titleModal:has(.opening-comic) .modal-card { max-height: calc(100dvh - 20px); padding-block: clamp(12px, 2.5dvh, 25px); }
+#titleModal:has(.opening-comic) h3 { font-size: clamp(21px, 4dvh, 34px); margin: 0 34px 8px 0; }
+.comic-frame { overflow: hidden; background: #364453; height: min(50dvh, 385px); }
+.opening-comic .comic-frame img { height: 100%; aspect-ratio: auto; object-fit: cover; animation: comic-drift var(--scene-time, 7s) ease-out both; }
+.opening-comic .comic-frame img[data-scene="1"] { transform-origin: 57% 50%; }
+.opening-comic .comic-frame img[data-scene="2"] { transform-origin: 42% 45%; }
+@keyframes comic-drift { from { opacity: .55; transform: scale(1.01); } 12% { opacity: 1; } to { opacity: 1; transform: scale(1.065); } }
+.comic-progress { display: flex; gap: 4px; margin: 8px 0; }
+.comic-progress i { height: 2px; flex: 1; background: #b99c76; overflow: hidden; }
+.comic-progress .done { background: #803027; }
+.comic-progress .current::after { content: ''; display: block; height: 100%; background: #803027; transform-origin: left; animation: comic-timer var(--scene-time, 7s) linear both; }
+.comic-paused .comic-frame img, .comic-paused .comic-progress .current::after { animation-play-state: paused; }
+@keyframes comic-timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-height: 560px) { .comic-frame { height: min(36dvh, 250px); } #titleModal .opening-comic p { line-height: 1.35; margin: 3px 0 6px; font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .opening-comic .comic-frame img { animation: none; } }

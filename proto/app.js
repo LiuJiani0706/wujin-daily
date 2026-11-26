@@ -174,7 +174,7 @@
     locked = false;
 
     var parts = curStep.title.split('·');
-    var eyebrow = 'STEP ' + ('0' + (stepIndex + 1)).slice(-2) + ' · ' + parts[0].trim();
+    var eyebrow = (stepIndex + 1) + ' / ' + curEpisode.steps.length + '　' + parts[0].trim();
     var title = parts.slice(1).join('·').trim() || parts[0].trim();
 
     panelInner.classList.remove('in');
@@ -183,21 +183,26 @@
       '<h2 class="step-title">' + titleChars(title) + '</h2>' +
       '<div class="rule"></div>' +
       (epIndex === 0 && TUTORIAL[curStep.type] ? '<p class="editor-note"><b>老李</b>　' + TUTORIAL[curStep.type] + '</p>' : '') +
-      (curStep.type === 'topic' && epIndex === 0 ? '<p class="brief-copy">一艘装着粮食与医疗物资的商船停在港外，商会担心物价上涨，码头已经停工。</p>' : '') +
       (curStep.content ? '<p class="brief-copy">' + curStep.content + '</p>' : '') +
       '<div class="options">' + curStep.options.map(function (o, i) { return cardHTML(o, i); }).join('') + '</div>' +
-      '<div class="panel-foot"><span>' + (curStep.hint || '') + '</span><span>' + (FOOT_RIGHT[curStep.type] || '') + '</span></div>';
+      (curStep.hint ? '<p class="step-hint">' + curStep.hint + '</p>' : '');
 
     void panelInner.offsetWidth;
     panelInner.classList.add('in');
 
     panelInner.querySelectorAll('.opt').forEach(function (el) {
-      el.addEventListener('click', function () { choose(el.dataset.id); });
+      el.querySelector('.pick').onclick = function () { choose(el.dataset.id); };
+      var read = el.querySelector('.read-draft');
+      if (read) read.onclick = function () {
+        var dialog = $('#draftDialog');
+        dialog.querySelector('h3').textContent = el.querySelector('.opt-title').textContent;
+        dialog.querySelector('.draft-copy').innerHTML = (el.querySelector('.opt-sub')?.outerHTML || '') + el.querySelector('.opt-body').innerHTML;
+        dialog.showModal();
+      };
     });
 
     var lesson = epIndex === 0 && TUTORIAL[curStep.type];
     say(lesson ? '副主编老李：' + lesson : (SAY[curStep.type] || ''));
-    if (panelInner.getBoundingClientRect().top < 0) panelInner.scrollIntoView();
     syncSteps();
   }
 
@@ -238,12 +243,14 @@
     return '<article class="opt" data-id="' + opt.id + '">' +
       '<div class="opt-tab">' + tag + '</div>' +
       '<h3 class="opt-title">' + title + '</h3>' +
-      '<div class="opt-sub">' + (sub || '') + '</div>' +
+      (sub ? '<div class="opt-sub">' + sub + '</div>' : '') +
       '<div class="opt-body">' +
         (quoteText ? '<p class="opt-quote"><b>' + quoteSpeaker + '：</b>' + quoteText + '</p>' : '') +
         (facts.length ? '<div class="opt-facts">' + facts.map(function (f) { return '<span class="opt-fact">' + f + '</span>'; }).join('') + '</div>' : '') +
       '</div>' +
-      '<button class="pick"><span class="radio"></span>' + (PICK_LABEL[curStep.type] || '选择') + '</button>' +
+      '<div class="draft-actions">' +
+      (sub || quoteText || facts.length ? '<button class="read-draft" type="button">看详情</button>' : '') +
+      '<button class="pick" type="button">' + (PICK_LABEL[curStep.type] || '选择') + '</button></div>' +
       '</article>';
   }
 
@@ -306,7 +313,7 @@
       next.textContent = '继续';
       next.onclick = advance;
       feedback.append(comment, next);
-      panelInner.querySelector('.options').after(feedback);
+      panelInner.querySelector('.options').replaceWith(feedback);
       next.focus();
     } else setTimeout(advance, 760);
   }
@@ -388,10 +395,6 @@
   /* =========================================================
      工具按钮 / 日志
      ========================================================= */
-  $('#btnSave').addEventListener('click', function () {
-    notify('<span class="toast-line">版面进度已记录。</span>');
-  });
-
   $('#btnSetting').addEventListener('click', function () {
     returnToEpisodes();
   });
