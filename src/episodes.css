@@ -1,10 +1,33 @@
 #titleModal .modal-card { max-height: 90dvh; }
 #titleModal:has(.opening-comic) .modal-card { width: min(760px, 96vw); }
-.episode-list { display: grid; gap: 8px; }
-.episode-ticket { display: grid; gap: 4px; text-align: left; background: #f5ebd4; border: 1px solid #987b58; border-left: 4px solid #893f33; color: #34241c; padding: 12px 16px; font: inherit; cursor: pointer; }
-.episode-ticket small, .opening-comic figcaption b { color: #803027; }
-#titleModal .episode-ticket b { font-size: 21px; }
-.episode-ticket span { font-size: 16px; line-height: 1.5; }
+#titleModal:has(.episode-archive) .modal-card {
+  width:80vw; height:78dvh; padding:clamp(24px,2.5vw,40px); clip-path:none;
+  border:4px double #a28a69; background:radial-gradient(ellipse at top left,#fbefd9,#edddbe);
+  font-family:"Songti SC",SimSun,serif;
+}
+.modal-card:has(.episode-archive) #modalBody {height:100%}
+.episode-archive {height:100%;display:flex;flex-direction:column;gap:12px}
+.episode-archive header {border-bottom:3px double #a38a68;padding-bottom:8px}
+.episode-archive header small {font:12px Georgia,serif;letter-spacing:.32em;color:#795741}
+.episode-archive h3 {margin:3px 0 0;padding:0;border:0;font-size:clamp(36px,3vw,44px);line-height:1.15;color:#81352a}
+.episode-list {display:grid;grid-auto-rows:minmax(0,1fr);gap:10px;flex:1;min-height:0}
+.episode-ticket {display:flex;align-items:center;gap:clamp(14px,2vw,32px);width:100%;min-height:0;text-align:left;background:#f7ecd477;border:1px solid #b49b77;color:#34241c;padding:7px 12px 7px 7px;font:inherit;cursor:pointer}
+.episode-ticket:hover {border-color:#843c2e;background:#fff3dd}
+#titleModal:has(.episode-archive) button:focus-visible {outline:2px solid #832e23;outline-offset:3px}
+.ticket-scene {width:23%;height:100%;object-fit:cover;filter:sepia(.26);border:1px solid #b49b77}
+.ticket-copy {display:grid;gap:4px}
+.ticket-copy small,.opening-comic figcaption b {color:#85382a}
+.ticket-copy small {font-size:14px;letter-spacing:.09em}
+.ticket-copy b {font-size:clamp(24px,1.9vw,28px);line-height:1.2}
+.ticket-copy span {font-size:16px;line-height:1.5}
+.resume-ticket {flex:0 0 clamp(100px,12vh,120px);border:1px solid #873c2e;background:#e8d4af55}
+.resume-ticket strong {margin-left:auto;background:#823526;color:#fff4dc;padding:11px 20px;white-space:nowrap;font-size:17px}
+@media(max-width:720px),(max-height:620px){
+  #titleModal:has(.episode-archive) .modal-card{width:94vw;height:auto;padding:20px}
+  .episode-ticket{min-height:90px;gap:10px}.ticket-scene{height:78px;width:25%}
+  .ticket-copy b{font-size:20px}.ticket-copy span{font-size:15px}
+  .episode-list{grid-auto-rows:auto}.resume-ticket{flex-wrap:wrap;flex-basis:auto}.resume-ticket strong{font-size:15px;padding:5px 12px}
+}
 .opening-comic { margin: 0; }
 .opening-comic img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; background: #364453; }
 .opening-comic figcaption { padding-top: 10px; }
@@ -27,3 +50,10 @@
 @keyframes comic-timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (max-height: 560px) { .comic-frame { height: min(36dvh, 250px); } #titleModal .opening-comic p { line-height: 1.35; margin: 3px 0 6px; font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .opening-comic .comic-frame img { animation: none; } }
+/* Longer captions have priority over the frame on small screens. */
+@media (max-width: 550px) {
+  .comic-frame { height: min(34dvh, 250px); }
+  .comic-controls { gap: 5px; }
+  .comic-controls button { padding-inline: 6px; font-size: 14px; }
+  #titleModal .opening-comic p { font-size: 16px; line-height: 1.45; }
+}

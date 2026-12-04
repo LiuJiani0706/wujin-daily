@@ -19,29 +19,29 @@
 
   <!-- 顶部两角小字 -->
   <div class="corner corner-left">❖　星期三　8:00</div>
-  <div class="corner corner-right">第 112 年 · 第 1 期</div>
+  <div class="corner corner-right">
+    <img class="player-portrait" src="../game_assets/portrait/young-publisher.webp" alt="年轻的报老板">
+    <span class="issue-name">雾津日报 · 第一期</span>
+  </div>
 
-  <!-- ============ 左：报头 + 五维 ============ -->
-  <aside class="left-col">
-    <div class="masthead">
-      <div class="mh-rule"></div>
-      <svg class="mh-orn" viewBox="0 0 240 20" aria-hidden="true">
-        <path d="M8 11c30 0 42-5 66-4 16 .7 22 3 34 3"/>
-        <path d="M232 11c-30 0-42-5-66-4-16 .7-22 3-34 3"/>
-        <path d="M120 4.5l5 5.5-5 5.5-5-5.5z"/>
-        <circle cx="8" cy="11" r="1.6"/><circle cx="232" cy="11" r="1.6"/>
-      </svg>
-      <h1 class="mh-name">雾津日报</h1>
-      <div class="mh-en">WUJIN&nbsp;DAILY</div>
-      <div class="mh-rule bottom"></div>
-    </div>
-
+  <aside class="left-col" aria-label="报社社长">
+    <figure class="publisher-file">
+      <img src="../game_assets/portrait/young-publisher.webp" alt="年轻的报社社长">
+      <figcaption>报社社长</figcaption>
+    </figure>
   </aside>
 
   <!-- ============ 中：主面板 ============ -->
   <section class="panel">
     <div class="sheet"></div>
-    <div class="score-strip"><div class="stats" id="stats"></div><button id="scoreHelp" type="button" aria-label="指标说明" aria-expanded="false">?</button></div>
+    <div class="score-strip">
+      <h2 class="operation-title">经营状况</h2>
+      <svg class="operation-radar" viewBox="0 0 106 106" aria-hidden="true">
+        <g id="scoreRadarGrid"></g><polygon id="scoreRadarFill"></polygon>
+      </svg>
+      <div class="stats" id="stats"></div>
+      <button id="scoreHelp" type="button" aria-label="指标说明" aria-expanded="false">?</button>
+    </div>
     <div id="scoreNotes" hidden></div>
     <div class="panel-inner" id="panelInner"></div>
   </section>
@@ -62,12 +62,7 @@
       </div>
     </div>
 
-    <div class="portrait-card">
-      <div class="portrait">
-        <img src="assets/portrait.jpg" alt="报老板">
-      </div>
-      <div class="nameplate"><span>报老板</span><i></i><span>第三代继承人</span></div>
-    </div>
+
   </aside>
 
   <!-- ============ 底部台词 ============ -->
@@ -108,7 +103,6 @@
   </div>
 
   <!-- 2 秒反馈条 -->
-  <div class="toast" id="toast"></div>
 
   <!-- 日志浮层 -->
   <div class="overlay" id="overlay">
@@ -126,118 +120,33 @@
 
 <!-- ================= 终版 · 媒体画像（结算） ================= -->
 <div id="reportLayer">
-  <div id="rlStage">
-    <div class="rl-bg"></div>
-    <div class="rl-warm"></div>
-    <div class="rl-vignette"></div>
-    <div class="rl-bottom"></div>
-    <div class="rl-grain"></div>
-
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-      <filter id="rlRough" x="-8%" y="-8%" width="116%" height="116%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="3" seed="9" result="n"/>
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-    </svg>
-
-    <div class="rl-topbar">
-      <div class="l">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="#f3e2c0" stroke-width="1.4">
-          <circle cx="12" cy="10" r="4.2"/>
-          <path d="M12 3.2V1M12 19v-2M3.2 10H1M23 10h-2.2M5.6 3.6L4.2 2.2M19.8 17.8l-1.4-1.4M18.4 3.6l1.4-1.4M4.2 17.8l1.4-1.4"/>
-          <path d="M6 17h9a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6" stroke-linecap="round"/>
-        </svg>
-        <span>民国十三年　三月十九日</span>
-      </div>
-      <div class="r" id="rlIssue">第 112 年 · 第 1 期 · 已付印</div>
-    </div>
-    <div class="rl-hairline"></div>
-
-    <div class="rl-masthead">
-      <div class="plate rl-chip"></div>
-      <img src="assets/report-logo.png" alt="雾津日报">
-    </div>
-
-    <div class="rl-rail" id="rlRail"></div>
-
-    <div class="rl-cash rl-chip">
-      <span class="coin">¥</span>
-      <span class="num"><b>账上</b><span id="rlCashNum">12,400</span></span>
-    </div>
-
-    <div class="rl-sealpad rl-chip">
-      <div class="rl-seal" id="rlSeal">已<br>付印</div>
-    </div>
-
-    <div class="rl-boss">
-      <img src="assets/portrait_cutout.png" alt="报老板">
-      <div class="tag rl-chip">报老板 · <em>第三代继承人</em></div>
-    </div>
-
-    <div class="rl-paper">
-      <div class="rl-face"></div>
-      <div class="rl-inner">
-        <div class="rl-kicker">终版 · 媒体画像</div>
-        <h1>报老板的一天</h1>
-        <div class="rl-rule"></div>
-
-        <div class="rl-rank">
-          <span class="lb">报格</span>
-          <span class="nm" id="rlRankName">地方良心</span>
-          <span class="sub" id="rlRankSub">四轴居中</span>
-        </div>
-        <div class="rl-desc" id="rlRankDesc"></div>
-
-        <div class="rl-charts">
-          <div class="rl-chart">
-            <svg id="rlRadar" width="400" height="292" viewBox="0 0 400 292"></svg>
-            <div class="rl-cap" id="rlCapRadar"></div>
-          </div>
-          <div class="rl-chart">
-            <svg id="rlQuad" width="400" height="292" viewBox="0 0 400 292"></svg>
-            <div class="rl-cap" id="rlCapQuad"></div>
-          </div>
-        </div>
-
-        <div class="rl-foot">
-          <span id="rlFootLeft">本期编辑记录</span>
-          <span>这一局没有标准答案，只有代价</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="rl-bubble rl-chip">
-      <span class="mark">“</span>
-      <span id="rlQuote"></span>
-      <span class="attr">——《雾津市志 · 报业卷》，1937</span>
-    </div>
-
-    <div class="rl-replay" id="rlDays"></div>
-
-    <div class="rl-tools">
-      <button class="rl-tool" id="rlBtnCard">
-        <span class="rl-chip"></span>
-        <svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"/><path d="M7 7V4h10v3"/><path d="M9 13h6"/></svg>
-        <span class="lb">名片</span>
-      </button>
-      <button class="rl-tool" id="rlBtnAgain">
-        <span class="rl-chip"></span>
-        <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.4 5.7"/><path d="M4 20v-5h5"/></svg>
-        <span class="lb">返回选集</span>
-      </button>
-      <button class="rl-tool" id="rlBtnShare">
-        <span class="rl-chip"></span>
-        <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.4"/><circle cx="17" cy="6" r="2.4"/><circle cx="17" cy="18" r="2.4"/><path d="M8.2 10.9l6.6-3.7M8.2 13.1l6.6 3.7"/></svg>
-        <span class="lb">分享</span>
-      </button>
-    </div>
-    <button class="rl-btn-close" id="rlBtnClose">返回编辑台</button>
+ <main id="rlStage">
+  <header class="edition-line"><strong id="rlIssue"></strong><span id="issueDate"></span></header>
+  <div class="edition-spread">
+   <article class="news-sheet"><div id="issueCopy"></div><button id="enlargeIssue">放大阅读 ↗</button></article>
+   <section class="balance-sheet">
+    <header><small>本期媒体画像</small><h2><span id="rlRankName"></span> <small id="rlRankSub"></small></h2><p id="rlRankDesc"></p></header>
+    <section><h3>经营评估</h3><div class="balance-charts">
+     <button data-chart="Radar" aria-label="查看五维指标解释"><svg id="rlRadar" viewBox="42 10 316 280"></svg></button>
+     <div id="rlRail"></div>
+     <button data-chart="Quad" aria-label="查看政治经济立场解释"><svg id="rlQuad" viewBox="23 20 354 280"></svg></button>
+    </div></section>
+    <div class="edition-lower"><section class="issue-record"><h3>本期决策回顾</h3><ol id="rlDays"></ol></section>
+    <section class="city-letter"><h3>城市回响</h3><blockquote id="rlQuote"></blockquote><small>——《雾津市志 · 报业卷》，1937</small></section></div>
+    <footer><div class="balance-totals">报社结余 <b>¥ <span id="rlCashNum"></span></b><span id="rlFootLeft"></span></div>
+     <nav><button id="rlBtnClose">返回编辑台</button><button id="rlBtnAgain">选集</button><button id="rlBtnCard"><span class="lb">复制名片</span></button><button id="rlBtnShare"><span class="lb">分享本期</span></button><button id="editionNext">下一集 →</button></nav>
+    </footer>
+   </section>
   </div>
+  <dialog id="issueDetail"><button autofocus id="dismissDetail">关闭 ×</button><div id="detailBody"></div></dialog>
+ </main>
 </div>
 
 <script src="../src/data.js"></script>
+<script src="../src/checkpoint.js"></script>
 <script src="../src/engine.js"></script>
 <script src="final-report.js"></script>
+<script src="decision-feedback.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

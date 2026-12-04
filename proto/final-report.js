@@ -45,10 +45,10 @@
   function drawRail(gs) {
     document.getElementById('rlRail').innerHTML = DIMS.map(function (d) {
       var v = gs.scores[d.key];
-      return '<div class="rl-stat rl-chip' + (v < 30 ? ' alert' : '') + '">' +
-        '<svg class="ico" viewBox="0 0 20 20">' + d.ico + '</svg>' +
-        '<div class="top"><span class="name">' + d.name + '</span><span class="val">' + v + '</span></div>' +
-        '<div class="bar"><i style="--w:' + v + '%"></i></div></div>';
+      var opening = gs.issueOpeningScores?.[d.key];
+      var change = typeof opening === 'number' ? v - opening : null;
+      return '<div><span>' + d.name + '</span><b>' + v + '</b><em>' +
+        (change == null ? '' : change === 0 ? '—' : axisText(change)) + '</em></div>';
     }).join('');
 
   }
@@ -131,17 +131,34 @@
   /* ---------------- 三天里最关键的一步 ---------------- */
   function drawDays(gs, episode) {
     var items = (gs.choiceLog || []).filter(function (c) { return c.episode === episode.no; });
-    var last = items.reduce(function (best, item) {
-      return !best || impact(item) >= impact(best) ? item : best;
-    }, null);
-    document.getElementById('rlDays').innerHTML = last ? '<div class="rl-day rl-chip">' +
-      '<div class="no">' + episode.no + ' · ' + episode.title + '</div>' +
-      '<div class="act">' + last.label + '</div>' +
-      '<div class="fb">' + (last.thresholdLine || last.toast || '这一版，什么也没有改变。') + '</div></div>' : '';
+    var decisions = items.map(function (entry, i) {
+      var step = episode.steps[i];
+      var opt = step?.options.find(o => o.id === entry.optionId || (o.label || o.name) === entry.label);
+      return {entry, opt: opt || {}, type: entry.stepType || step?.type};
+    });
+    function selected(type) { return decisions.find(d => d.type === type)?.opt || {}; }
+    var topic = selected('topic'), frame = selected('frame'), reporter = selected('reporter');
+    var headline = selected('headline').label || topic.label || episode.title;
+    var file = episode.id === 'ep2' ? 'press.webp' : episode.id === 'ep3' || topic.id === 't3' ? 'market.webp' : '01-harbor.webp';
+    var caption = file === 'press.webp' ? '雾津日报印刷车间' : file === 'market.webp' ? '雾津 · 码头与菜市' : '雾津港外 · 航道封锁第七天';
+    var src = window.__introAssets?.[file] || '../game_assets/intro/' + file;
+    var date = '民国十三年 · ' + episode.day;
+    document.getElementById('issueDate').textContent = date;
+    document.getElementById('issueCopy').innerHTML =
+      '<div class="paper-folio"><span>' + episode.no + ' · ' + (gs.stopped ? '未付印稿样' : '已付印') + '</span><span>' + date + '</span></div>' +
+      '<div class="paper-brand"><strong>雾津日报</strong><span>WUJIN DAILY</span></div>' +
+      '<h1 class="issue-headline">' + headline + '</h1><div class="news-lead"><figure><img alt="' + caption + '" src="' + src + '"><figcaption>' + caption + ' · 资料插画</figcaption></figure>' +
+      '<div><small>' + (topic.angle || episode.title) + '</small><p>' + (topic.facts?.join('。') || episode.intro[0]) + '</p><p>' + (episode.id === 'ep1' ? episode.intro[0] : episode.intro[1]) + '</p></div></div>' +
+      '<div class="paper-columns"><section><small>本期选题</small><h3>' + (topic.label || episode.title) + '</h3>' +
+      (reporter.name ? '<p>采访 · ' + reporter.name + '</p>' : '') + '</section>' +
+      (frame.name ? '<section><small>编辑框架</small><h3>' + frame.name + '</h3><p>' + frame.question + '</p><p>' + frame.highlight + '</p></section>' : '') + '</div>';
+    document.getElementById('rlDays').innerHTML = items.map(c => '<li><b>' + c.stepTitle.split(' · ')[0] + '</b>　' + c.label +
+      '<small>' + [c.toast,c.thresholdLine].filter(Boolean).join(' · ') + '</small></li>').join('');
+    document.getElementById('editionNext').hidden = gs.stopped || !document.querySelector('[data-continue]');
   }
 
   /* ---------------- 主渲染 ---------------- */
-  var currentEpisode;
+  var currentEpisode, chartNotes = {};
   function render(gs, episode) {
     episode = episode || currentEpisode || GAME_DATA.episodes[0];
     gs = gs || window.gameState;
@@ -168,7 +185,7 @@
     document.getElementById('rlQuote').textContent = getHistoricalVerdict ? getHistoricalVerdict() : '';
 
     document.getElementById('rlCashNum').textContent = moneyText;
-    document.getElementById('rlSeal').innerHTML = stopped ? '停<br>印' : '已<br>付印';
+
     document.getElementById('rlIssue').textContent = '雾津日报 · ' + episode.no + ' · ' + (stopped ? '未能付印' : '已付印');
     document.getElementById('rlFootLeft').textContent =
       episode.no + ' · ' + signed + ' 次签字 · 停印 ' + (stopped ? 1 : 0) + ' 次';
@@ -178,10 +195,10 @@
       if (gs.scores[d.key] > gs.scores[best.key]) best = d;
       if (gs.scores[d.key] < gs.scores[worst.key]) worst = d;
     });
-    document.getElementById('rlCapRadar').innerHTML =
+    chartNotes.Radar =
       '五个角一起决定报格：<b>' + best.name + ' ' + gs.scores[best.key] + '</b> 最高，<b>' +
       worst.name + ' ' + gs.scores[worst.key] + '</b> 最低。';
-    document.getElementById('rlCapQuad').innerHTML = centered
+    chartNotes.Quad = centered
       ? '市场 <b>' + axisText(e) + '</b>、秩序 <b>' + axisText(s) + '</b>：你始终没把自己押给任何一方。'
       : '市场 <b>' + axisText(e) + '</b>、秩序 <b>' + axisText(s) + '</b>：你把自己押在了「<b>' +
         document.getElementById('rlRankSub').textContent + '</b>」这一角。';
@@ -198,7 +215,7 @@
     var gs = window.gameState || {};
     var t = (window.getNewspaperTitle ? getNewspaperTitle() : { title: '' }).title;
     var scores = gs.scores || {};
-    return '《雾津日报》· 报老板的一天\n报格：' + t +
+    return document.getElementById('rlIssue').textContent + '\n' + document.querySelector('.issue-headline').textContent + '\n报格：' + t +
       '\n公信 ' + scores.credibility + ' · 独立 ' + scores.independence +
       ' · 人文 ' + scores.humanity + ' · 商业 ' + scores.business +
       ' · 影响 ' + scores.influence +
@@ -226,6 +243,24 @@
   }
 
   function bind() {
+    var dialog = document.getElementById('issueDetail');
+    function showDetail(content) {
+      document.getElementById('detailBody').innerHTML = content;
+      dialog.showModal();
+    }
+    document.getElementById('enlargeIssue').onclick = () => showDetail(document.getElementById('issueCopy').innerHTML);
+    document.getElementById('issueCopy').onclick = () => document.getElementById('enlargeIssue').click();
+    document.getElementById('dismissDetail').onclick = () => dialog.close();
+    document.querySelectorAll('[data-chart]').forEach(button => button.onclick = () => {
+      var key = button.dataset.chart;
+      var chart = button.querySelector('svg').cloneNode(true);
+      chart.removeAttribute('id');
+      showDetail(chart.outerHTML + '<p>' + chartNotes[key] + '</p>');
+    });
+    document.getElementById('editionNext').onclick = () => {
+      close();
+      document.querySelector('[data-continue]')?.click();
+    };
     var btnCard = document.getElementById('rlBtnCard');
     var btnAgain = document.getElementById('rlBtnAgain');
     var btnShare = document.getElementById('rlBtnShare');

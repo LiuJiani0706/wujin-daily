@@ -17,10 +17,11 @@
     </header>
     <div class="front-feature">
       <div class="front-copy">
-        <h1>报老板不好当</h1>
-        <p>你临危接下《雾津日报》。截稿前，决定什么能登上头版，又有谁会被留在版面之外。</p>
+        <h1><span>报老板</span><span>不好当</span></h1>
+        <div class="front-genre">互动叙事 · 新闻伦理</div>
+        <p>你临危接下《雾津日报》。<br>截稿前，决定什么能登上头版，<br>又有谁会被留在版面之外。</p>
         <nav aria-label="游戏入口">
-          <button class="front-play" type="button" onclick="openEpisodePicker()">选集 <span aria-hidden="true">→</span></button>
+          <button class="front-play" type="button" onclick="openEpisodePicker()">进入编辑部 <span aria-hidden="true">→</span></button>
           <button class="front-link" type="button" onclick="openTitleModal('howto')">玩法说明</button>
         </nav>
       </div>
@@ -30,7 +31,6 @@
       </figure>
     </div>
     <footer class="front-footer">
-      <span>互动叙事 · 新闻伦理</span>
       <button class="front-link" type="button" onclick="openTitleModal('credits')">制作名单</button>
     </footer>
   </section>
@@ -44,27 +44,28 @@
   </div>
 
   <script src="src/data.js"></script>
+<script src="src/checkpoint.js"></script>
   <script>
     const $ = id => document.getElementById(id);
 
     // ---------- 标题页 ----------
     const MODAL_CONTENT = {
-      howto: `
-        <div class="modal-eyebrow">HOW TO PLAY</div>
-        <h3>开张之前，先说几句</h3>
-        <p>你接手了《雾津日报》。</p>
-        <p>这张报纸已经办了 112 年。以前由你祖父管，后来是你父亲，现在轮到你了。</p>
-        <p>报社有三十来号人，一台比你父亲还难伺候的老印刷机，还有几位不能轻易得罪的广告主。</p>
-        <p>你可以选一集独立试玩，也可以从第一集顺着玩。</p>
-        <p><b>每天都有新闻，但头版只能放最重要的。</b></p>
-        <p>你要决定报道什么、从哪个角度讲、用什么标题、派谁去采访。等稿子差不多定了，还得应付几个电话：广告主有意见，董事会不高兴，有时候连新闻当事人也会要求你改稿。</p>
-        <p>最麻烦的消息，往往在付印前才来。</p>
-        <p>你需要阅读编辑部送来的消息，在每个环节作出选择。你的同事会给建议，但他们未必赞同彼此，也不一定知道全部真相。</p>
-        <p>选择之前，你不会看到加分减分。选完之后，屏幕下方会短暂显示这个决定带来的影响。</p>
-        <p>你要顾及读者的信任、报社的独立、普通人的处境，也不能忘记账上还剩多少钱。</p>
-        <p>每集付印后，你都能看到自己究竟办出了一张怎样的报纸。</p>
-        <p>最后提醒：报纸可以没有头条，但账上不能没有钱。</p>
-        <p class="modal-note">好了，八点了。老李已经在编辑部等你。</p>`,
+      howto: `<article class="how-sheet">
+        <header><span>HOW TO PLAY</span><h3>开张之前，先说几句</h3></header>
+        <div class="how-columns">
+          <aside><h4>接手《雾津日报》</h4>
+            <p>这张报纸办了 112 年。祖父交给父亲，现在轮到你。</p>
+            <p>报社有三十来号人，一台难伺候的老印刷机，还有几位不能轻易得罪的广告主。</p>
+          </aside>
+          <div class="how-rules"><section><h4>一份报纸如何付印</h4>
+            <p class="how-flow">选题 → 定框架与标题 → 派记者 → 应对来电 → 付印</p>
+            <p>你可以单独选集，也可以从第一集接着玩。每期付印后，都能翻看自己办出的报纸。</p></section>
+            <section><h4>五项经营指标</h4><ul><li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2.5l6 2.3v4.6c0 3.6-3 6.2-6 7.6-3-1.4-6-4-6-7.6V4.8z"/><path d="M7.4 9.8l1.8 1.8 3.4-3.4"/></svg><strong>公信力</strong><span>读者的信任</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v14M4 17h12M3 7h14"/><circle cx="10" cy="4.2" r="1.4"/><path d="M3 7l-1.4 3.4h2.8zM17 7l-1.4 3.4h2.8z"/></svg><strong>独立度</strong><span>报社的自主</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 17c-4.6-3.2-6.4-6.2-5.2-8.8C5.6 5.8 8.4 6 10 8.2 11.6 6 14.4 5.8 15.2 8.2c1.2 2.6-.6 5.6-5.2 8.8z"/></svg><strong>人文关怀</strong><span>当事人的处境</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M7.6 6.6L10 9.6l2.4-3M10 9.6V14M7.8 11.4h4.4"/></svg><strong>商业成功</strong><span>报社的生意</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 3v14"/><path d="M5 4h9l-2.6 3.6L14 11H5z"/></svg><strong>影响力</strong><span>引起的讨论</span></li></ul></section>
+            <section><h4>签字之前</h4><p>同事的意见可能相左，截稿前也可能来新消息。签字后才会看到数值变化。留意账上的钱，资金耗尽，报纸就得停印。</p></section>
+          </div>
+        </div>
+        <footer><blockquote>每天都有新闻，但头版只能放最重要的。</blockquote><button type="button" onclick="closeTitleModal()">我知道了</button></footer>
+      </article>`,
       credits: `
         <div class="modal-eyebrow">CREDITS</div>
         <h3>制作名单</h3>

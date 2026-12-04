@@ -6,16 +6,23 @@
     '第三码头有二十七个人出现相似症状。你手上的证据能写到哪一步？'
   ];
   const panels = [
-    ['01-harbor.webp', '雾中的货轮在港外等待', '港外', '海峡另一端打起来了。航道封了七天，那艘装着粮食和药品的船还停在港外。'],
-    ['02-call.webp', '新任报社老板在拂晓拿起电话', '清晨来电', '“你父亲病倒了。今天的头版，得你来签。”祖父和父亲守了这张报纸两代。现在，轮到你了。'],
-    ['03-newsroom.webp', '副主编老李递来三份稿件', '编辑部 · 八点', '副主编老李把三份稿放在你面前：“粮价、救命药，还有码头工人的工资。头版只够放一条。你先挑。”']
+    ['01-harbor.webp', '雾里的货轮等在防波堤外', '封航第七天',
+      "海峡对岸打起了仗，往来的商船被迫停航。 一艘载着粮食和药品的货轮在雾津港外等了七天。粮食是雾津人等着吃的，药品则有一部分要送往战区的医院。", 'harbor'],
+    ['02-call.webp', '一位年轻人在天亮前拿起电话', '清晨来电',
+      "天还没亮，报社打来了电话：「你父亲住院了。今天的头版还没人签字。」你二十多岁，对这份报纸最熟悉的地方，是它每天都出现在早餐桌上。", 'phone'],
+    ['market.webp', '清晨的市场里，摊主和码头工人等着消息', '码头与菜市',
+      "去报社的路上，你看见米铺又改了价目表。码头工人七天没领工钱，还在商量今天要不要去港口。收音机里，商会叫市民别抢购。", 'street'],
+    ['press.webp', '年轻继承人走进印刷车间，排字工在机器旁等他', '印刷厂门口',
+      "「小老板来了！」印刷厂的人还不知道你父亲住院了。广告部却已接到商会的电话：今天别把港口的情况写得太严重。", 'press'],
+    ['03-newsroom.webp', '副主编老李把三份稿递给年轻的新老板', '编辑部 · 八点',
+      "老李放下三份稿：「粮价、战区的药，还有码头工人的工资。你爸平时八点半定头条。今天可以晚一点。」他看了看表。「但也别太晚。」", 'paper']
   ];
   const body = document.getElementById('modalBody');
   let panelIndex = 0;
   let timer, audio, mix, remaining, deadline;
   let paused = false;
   let muted = false;
-  const duration = [6800, 7100, 8000];
+  const duration = [8600, 8500, 8200, 9000, 8700];
   const front = document.getElementById('frontHarbor');
   if (window.__introAssets) front.src = window.__introAssets['01-harbor.webp'];
   panels.forEach(([file]) => {
@@ -62,20 +69,29 @@
     }
 
     // Quiet minor-key piano-like notes under each scene.
-    const chords = [[146.83, 220, 349.23, 440], [130.81, 196, 311.13, 392], [146.83, 220, 329.63, 440]];
+    const chords = [
+      [146.83, 220, 349.23, 440], [116.54, 174.61, 293.66, 349.23],
+      [130.81, 196, 311.13, 392], [164.81, 246.94, 329.63, 392],
+      [146.83, 220, 329.63, 440]
+    ];
+    const effect = panels[scene][4];
     chords[scene].forEach((freq, i) => {
       note(freq, .22 + i * .47, 3.5, .052, 'triangle');
       note(freq * 2, 3.7 + i * .49, 1.8, .031);
     });
 
-    if (scene === 0) {
+    if (effect === 'harbor') {
       note(102, .75, 1.9, .085, 'triangle', 91);
       note(203, .75, 1.65, .036, 'sine', 182);
-    } else if (scene === 1) {
+    } else if (effect === 'street') {
+      [1.2, 1.55, 2.04].forEach(t => note(135, t, .18, .027, 'triangle', 70));
+    } else if (effect === 'phone') {
       [.18, .42, .9, 1.14].forEach(t => {
         note(790, t, .14, .042, 'triangle');
         note(1110, t, .14, .036, 'triangle');
       });
+    } else if (effect === 'press') {
+      for (let i = 0; i < 5; i++) note(91, .7 + i * .35, .17, .054, 'triangle', 49);
     } else {
       const paper = audio.createBuffer(1, Math.ceil(audio.sampleRate * .44), audio.sampleRate);
       const samples = paper.getChannelData(0);
@@ -114,18 +130,29 @@
   function enter(index) {
     closeTitleModal();
     if (window.__startInnerGame) window.enterEditorial(index);
-    else location.href = 'proto/index.html?episode=' + (index + 1);
+    else location.href = index === 'resume' ? 'proto/index.html?resume' : 'proto/index.html?episode=' + (index + 1);
   }
 
   function openEpisodePicker() {
     stopOpening();
     openTitleModal('episodes');
-    body.innerHTML = '<h3>选集</h3><div class="episode-list">' +
-      GAME_DATA.episodes.map((episode, index) =>
-        '<button class="episode-ticket" type="button" data-episode="' + index + '">' +
-        '<small>第 ' + (index + 1) + ' 集' + (index === 0 ? ' · 新手教程' : '') + '</small>' +
-        '<b>' + episode.title + '</b><span>' + (briefs[index] || '') + '</span></button>'
-      ).join('') + '</div>';
+    const checkpoint = EditionCheckpoint.read();
+    const coverFiles = ['01-harbor.webp', 'press.webp', 'market.webp'];
+    function cover(index) {
+      const file = coverFiles[index];
+      return file ? '<img class="ticket-scene" alt="" src="' +
+        (window.__introAssets?.[file] || 'game_assets/intro/' + file) + '">' : '';
+    }
+    body.innerHTML = '<section class="episode-archive"><header><small>EPISODES</small><h3>选集</h3></header>' +
+      (checkpoint ? '<button class="episode-ticket resume-ticket" type="button" data-resume>' +
+        cover(checkpoint.index) + '<span class="ticket-copy"><small>本机存档</small><b>继续上次游戏</b><span>' +
+        GAME_DATA.episodes[checkpoint.index].title + ' · 已付印</span></span><strong>继续游戏 →</strong></button>' : '') +
+      '<div class="episode-list">' + GAME_DATA.episodes.map((episode, index) =>
+        '<button class="episode-ticket" type="button" data-episode="' + index + '">' + cover(index) +
+        '<span class="ticket-copy"><small>第 ' + (index + 1) + ' 集' + (index === 0 ? ' · 新手教程' : '') + '</small>' +
+        '<b>' + episode.title + '</b><span>' + (briefs[index] || '') + '</span></span></button>'
+      ).join('') + '</div></section>';
+    body.querySelector('[data-resume]')?.addEventListener('click', () => enter('resume'));
     body.querySelectorAll('[data-episode]').forEach(ticket => {
       ticket.onclick = () => {
         const index = Number(ticket.dataset.episode);

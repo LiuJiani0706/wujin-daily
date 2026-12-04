@@ -59,22 +59,27 @@ def main():
     start_js = script_block.split("</script>", 1)[0].strip()
     episodes_js = read("src/episodes.js")
     episodes_css = read("src/episodes.css")
-    intro_assets = json.dumps({
+    intro_sources = {
         path.name: "data:image/webp;base64," + base64.b64encode(path.read_bytes()).decode()
         for path in sorted((ROOT / "game_assets/intro").glob("*.webp"))
-    })
+    }
+    intro_assets = json.dumps(intro_sources)
 
     # ---- 资源 ----
     print("内联资源：")
     office_uri = image_uri(ROOT / "game_assets/background/editorial_office.jpg", 1800, 76)
     panel_uri = image_uri(ROOT / "proto/assets/panel.jpg", 1400, 78)
-    portrait_uri = image_uri(ROOT / "game_assets/portrait/boss_elderly.jpg", 1000, 78)
+    cast_uri = "data:image/webp;base64," + base64.b64encode(
+        (ROOT / "game_assets/portrait/newsroom-cast.webp").read_bytes()
+    ).decode()
+    portrait_uri = "data:image/webp;base64," + base64.b64encode(
+        (ROOT / "game_assets/portrait/young-publisher.webp").read_bytes()
+    ).decode()
     report_logo_uri = image_uri(ROOT / "proto/assets/report-logo.png", 900)
-    cutout_uri = image_uri(ROOT / "proto/assets/portrait_cutout.png", 720)
 
-    stage_block = stage_block.replace("assets/portrait.jpg", portrait_uri)
+    stage_block = stage_block.replace("../game_assets/portrait/young-publisher.webp", portrait_uri)
     report_block = report_block.replace("assets/report-logo.png", report_logo_uri)
-    report_block = report_block.replace("assets/portrait_cutout.png", cutout_uri)
+    report_block = report_block.replace("../game_assets/portrait/young-publisher.webp", portrait_uri)
 
     # ---- CSS ----
     ui_css = read("proto/ui.css")
@@ -86,6 +91,9 @@ def main():
     report_css = report_css.replace("url(assets/panel.jpg)", "var(--asset-panel)")
 
     title_css = read("src/title.css")
+    cover_art = (ROOT / "game_assets/background/front-desk.webp").read_bytes()
+    cover_uri = "data:image/webp;base64," + base64.b64encode(cover_art).decode()
+    title_css = title_css.replace("../game_assets/background/front-desk.webp", cover_uri)
     mobile_css = read("proto/mobile.css")
 
     extras_css = """
@@ -96,10 +104,12 @@ def main():
     # ---- JS ----
     data_js = read("src/data.js")
     engine_js = read("src/engine.js")
+    checkpoint_js = read("src/checkpoint.js")
     report_js = read("proto/final-report.js")
+    feedback_js = read("proto/decision-feedback.js")
     app_js = read("proto/app.js")
     app_js, replaced = re.subn(
-        r"\n  init\(Number\([^\n]+\);\n\}\)\(\);\n?$",
+        r"\n  initFromUrl\(\);\n\}\)\(\);\n?$",
         "\n  window.__startInnerGame = init;\n})();\n",
         app_js,
     )
@@ -125,6 +135,8 @@ function enterEditorial(index) {
 :root {{
   --asset-office: url("{office_uri}");
   --asset-panel: url("{panel_uri}");
+  --cast-atlas: url("{cast_uri}");
+
 }}
 {ui_css}
 {report_css}
@@ -144,6 +156,7 @@ function enterEditorial(index) {
 
 <script>
 {data_js}
+{checkpoint_js}
 </script>
 <script>
 {engine_js}
@@ -156,11 +169,16 @@ function enterEditorial(index) {
 {report_js}
 </script>
 <script>
+{feedback_js}
+</script>
+<script>
 {app_js}
 </script>
 
 <script>
 window.__introAssets = {intro_assets};
+document.documentElement.style.setProperty('--editor-harbor', 'url("' + window.__introAssets['01-harbor.webp'] + '")');
+document.documentElement.style.setProperty('--editor-dock', 'url("' + window.__introAssets['market.webp'] + '")');
 {episodes_js}
 </script>
 </body>

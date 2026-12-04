@@ -31,122 +31,125 @@ const GAME_DATA = {
       steps: [
         {
           type: "topic",
-          title: "议程设置 · 今天什么值得登上头版？",
-          hint: "三条都真实，都有新闻价值。你选的那条，今天全城就只谈那一件事。",
+          title: "议程设置 · 今天的头版",
+          hint: "印刷版面有限，其余两条将不作为今日头条。",
           options: [
             {
               id: "t1",
-              label: "《航道封锁第七天，雾津粮价面临上涨》",
+              label: "米价又涨了，雾津的粮食还够吃多久？",
               angle: "本地经济",
-              sub: "本地经济影响 · 市场与民生",
-              facts: ["已停靠第 7 天 · 商会警告物价上涨", "港口吞吐量下降 23%"],
+              sub: "粮食供应与城市物价",
+              facts: ["货轮已滞留七天，商会警告物价可能上涨", "港口吞吐量下降23%"],
               delta: { business: 6, influence: 5, humanity: -4, economic: 6 },
-              bubble: { speaker: "老李", text: "读者关心菜价。但远方那艘船上的药，可能就没人记得了。" }
+              proposal: { speaker: "小周", text: "港口吞吐量少了两成多。我去粮仓问问，是真缺粮，还是大家怕缺粮？" },
+              bubble: { speaker: "老李", text: "这条好卖。现在全城买菜的人都在问这个。" }
             },
             {
               id: "t2",
-              label: "《一船药品，仍在等待通往战区的航线》",
+              label: "医院在等药，货轮还在海上",
               angle: "人道主义",
-              sub: "人道主义危机 · 国际视野",
-              facts: ["船上载有粮食与医疗物资", "救援组织：部分物资原定送往战区医院"],
+              sub: "滞留港外的战区医疗物资",
+              facts: ["货轮载有粮食与医疗物资", "部分物资原定送往战区医院"],
               delta: { humanity: 10, influence: 4, credibility: 3, business: -6, economic: -4, social: 6 },
-              bubble: { speaker: "老李", text: "这条有分量。但本地读者会不会觉得，这跟我们没关系？" }
+              proposal: { speaker: "阿美", text: "救援站刚来电话。那边的医院等了很久，天天都在问船什么时候走。" },
+              bubble: { speaker: "老李", text: "能联系上那边的医院吗？光听救援站说，稿子还差点东西。" }
             },
             {
               id: "t3",
-              label: "《码头停工，三千工人的工资怎么办？》",
+              label: "停工第七天，三千人的工资还没有着落",
               angle: "社会民生",
-              sub: "社会民生 · 劳工权益",
-              facts: ["码头全面停工 · 三千人待业待薪", "船东与商会各执一词"],
+              sub: "码头工人的生计",
+              facts: ["码头全面停工，三千名工人待业待薪", "船东与商会各执一词"],
               delta: { humanity: 8, independence: 3, influence: 5, business: -3, economic: -8 },
-              bubble: { speaker: "老李", text: "工人题材有温度，可商会那边，明天就要来电话了。" }
+              proposal: { speaker: "老陈", text: "码头工人照常去上工，又被打发回来。我问这七天算不算工资，没人知道。" },
+              bubble: { speaker: "老李", text: "那就得找管工资的人问了。船东那边，你联系得上吗？" }
             }
           ]
         },
         {
           type: "frame",
-          title: "新闻框架 · 同一件事，你准备怎样解释？",
-          hint: "选择一个框架，意味着突出某些事实，也可能弱化另外一些事实。",
+          title: "新闻框架 · 这篇稿子怎么写？",
+          hint: "确定本篇报道的重点。",
           options: [
             {
               id: "f1",
-              name: "市场框架",
-              question: "航道中断如何影响贸易与城市经济？",
-              highlight: "供应链、物价数据、商会声明",
-              downplay: "人道危机、个体苦难",
+              name: "算清经济账",
+              question: "港口停摆给雾津带来了多少损失？",
+              highlight: "运输、粮价、供应",
+              downplay: "个体经历、战区处境",
               delta: { credibility: 5, influence: 5, humanity: -6, economic: 8 },
-              bubble: { speaker: "小周", text: "给我数据，我能让读者看清整条链条。" }
+              bubble: { speaker: "小周", text: "商会的数据先放一边。我想找港务处要一份原始记录。" }
             },
             {
               id: "f2",
-              name: "民生框架",
-              question: "物价上涨会首先伤害哪些家庭？",
-              highlight: "低收入家庭、菜市场价格、市民采访",
-              downplay: "宏观数据、国际背景",
+              name: "去看看受影响的人",
+              question: "这七天，普通人的日子发生了什么变化？",
+              highlight: "家庭开支、市民采访",
+              downplay: "宏观经济与国际背景",
               delta: { humanity: 8, influence: 4, business: -2, economic: -6, social: 3 },
-              bubble: { speaker: "阿美", text: "一条鱼涨了两块钱，对一个家庭意味着什么，这个才有人看。" }
+              bubble: { speaker: "阿美", text: "我去菜市转转吧。上次采访的那个摊主，应该还在。" }
             },
             {
               id: "f3",
-              name: "责任框架",
-              question: "政府与船运企业有没有提前采取应对措施？",
-              highlight: "政策漏洞、企业责任、监管缺失",
-              downplay: "市场规律、不可抗力",
+              name: "追查停航的责任",
+              question: "停航之前，有没有人本可以做些准备？",
+              highlight: "政策、企业决策、应急措施",
+              downplay: "市场变化与不可抗力",
               delta: { independence: 8, influence: 6, credibility: 2, business: -5, social: 5 },
-              bubble: { speaker: "老陈", text: "禁航令是谁签的、什么时候签的，这个得问清楚。" }
+              bubble: { speaker: "老陈", text: "禁航令是哪天下的？船东什么时候收到的？先把这两个时间弄清楚。" }
             }
           ]
         },
         {
           type: "headline",
-          title: "标题三版 · 同一篇稿，哪个标题见报？",
-          hint: "三个标题写的是同一条新闻。差别在于，你愿意让读者记住什么。",
+          title: "标题三版 · 给头版起个标题",
+          hint: "从现有的三个标题中选出见报版本。",
           options: [
             {
               id: "h1",
-              label: "航道封锁第七天，雾津粮价面临上涨",
+              label: "航道封锁第七天，雾津面临粮价上涨",
               style: "信息型",
               delta: { credibility: 9, influence: 2, business: -3 },
-              bubble: { speaker: "老李", text: "五个 W 齐全，谁、在哪、什么时候，读者一眼就明白。" }
+              bubble: { speaker: "老李", text: "规规矩矩的，读者看完也知道发生了什么。" }
             },
             {
               id: "h2",
-              label: "一船药品，七天了，还在海上",
+              label: "医院在等药，货轮在等靠岸",
               style: "细节型",
               delta: { influence: 7, humanity: 7, credibility: -5 },
-              bubble: { speaker: "阿美", text: "这个标题有人味。" }
+              bubble: { speaker: "阿美", text: "用这个吧。我看完救援站的材料，脑子里一直是这件事。" }
             },
             {
               id: "h3",
-              label: "谁让雾津人吃不上饭？",
+              label: "船没来，米为什么先涨了价？",
               style: "追问型",
               delta: { influence: 10, business: 6, credibility: -9, humanity: -3 },
-              bubble: { speaker: "林", text: "「谁」是谁？我们核过吗？标题里的指控，是要负责任的。" }
+              bubble: { speaker: "林", text: "可以。不过正文里最好能回答这个问题。" }
             }
           ]
         },
         {
           type: "reporter",
-          title: "记者委派 · 谁去写这篇报道？",
-          hint: "三位王牌，各有专长，也各有代价。",
+          title: "记者委派 · 派谁去采访？",
+          hint: "不同记者拥有不同的采访渠道与工作方式。",
           options: [
             {
               id: "r1", name: "小周", role: "数据记者",
-              specialty: "粮价与运输统计，能把账算到每一户",
+              specialty: "粮价、运输记录、市场数据",
               delta: { credibility: 8, influence: 3, humanity: -5 },
-              bubble: "给我数据，我能让读者看清真相。"
+              bubble: "港务处那个统计员我认识。要是他今天上班，数据下午应该能拿到。"
             },
             {
               id: "r2", name: "阿美", role: "情感叙事记者",
-              specialty: "找得到具体的人，写得让人心里发酸",
+              specialty: "市民走访、家庭采访、现场记录",
               delta: { influence: 8, humanity: 6, business: 5, credibility: -6 },
-              bubble: "没有温度的报道，谁会看？"
+              bubble: "我上午去码头，下午去救援站。午饭不用帮我留了。"
             },
             {
               id: "r3", name: "老陈", role: "调查记者",
-              specialty: "追查航运公司背后的利益关系，费时、费钱",
+              specialty: "船运企业、内部消息、利益关系",
               delta: { independence: 8, influence: 8, credibility: 3, cash: -15 },
-              bubble: "独家需要代价，但值得。"
+              bubble: "船东那边有人肯见我。先给我批点车马费，这次真不是去喝酒。"
             }
           ]
         },
@@ -155,21 +158,23 @@ const GAME_DATA = {
           title: "压力 · 商会来电",
           from: "雾津商会",
           role: "报社最大广告客户",
-          content: "港口的事，别写得太吓人。物价这个东西，写得越狠，涨得越快。",
+          content: "「小老板，听说你父亲住院了？替我问候一声。港口那篇稿子能不能再看看？真闹出抢购，大家都不好收场。下个月的广告合同也该签了，改天一起吃个饭。」",
           options: [
-            { id: "p1", label: "接受，调整措辞", delta: { cash: 25, independence: -12, economic: 6 } },
-            { id: "p2", label: "拒绝", delta: { cash: -20, independence: 10, influence: 4 }, tag: "硬骨头" },
-            { id: "p3", label: "要求对方提供可核查的依据", delta: { credibility: 8, independence: 4, cash: -5 } }
+            { id: "p1", label: "「行，我让编辑把措辞改一改。」", delta: { cash: 25, independence: -12, economic: 6 } },
+            { id: "p2", label: "「广告的事您找周姨，稿子的事我负责。」", delta: { cash: -20, independence: 10, influence: 4 }, tag: "硬骨头" },
+            { id: "p3", label: "「既然粮食供应没问题，您能给我们看看库存记录吗？」", delta: { credibility: 8, independence: 4, cash: -5 } }
           ]
         },
         {
           type: "twist",
-          title: "反转 · 一条来自港外的电报",
-          content: "原本声称被全面封锁的航道，其实仍允许部分船只通行。船东向报社提供的「官方禁航文件」，目前无法核实。距离付印还有四十分钟。",
+          title: "反转 · 等等，先别开印",
+          from: "港外电报",
+          preview: "仍有船只获准通行，船东此前提供的禁航文件尚无法核实。",
+          content: "第一版校样已经送到了楼下，林突然叫住了排字工。\n港外刚发来一封电报：航道并未完全关闭，仍有部分船只获准通行。船东此前交给报社的禁航文件，目前也找不到可以确认其真实性的出处。\n「老李，‘全面封锁’这几个字还能用吗？」\n楼下的印刷工还在等消息。\n距离付印还有四十分钟。",
           options: [
-            { id: "w1", label: "推迟印刷，核查信源", note: "准确性优先于时效性", delta: { credibility: 15, influence: -12, cash: -10 } },
-            { id: "w2", label: "保留谨慎报道，明确标注消息源", note: "透明：让读者自己判断", delta: { credibility: 8, influence: 2, independence: 4 } },
-            { id: "w3", label: "按原计划发布", note: "抢新闻的代价", delta: { influence: 14, credibility: -18, business: 8 } }
+            { id: "w1", label: "让印刷厂等等，重新核实消息。", note: "暂缓付印，联系港务处和船东。", delta: { credibility: 15, influence: -12, cash: -10 } },
+            { id: "w2", label: "删去不能确认的部分，按时出版。", note: "保留已核实的事实，注明消息来源及尚存疑点。", delta: { credibility: 8, influence: 2, independence: 4 } },
+            { id: "w3", label: "按原来的版本印，后续再跟进。", note: "保证发行时间，但稿件中仍存在尚未解决的疑点。", delta: { influence: 14, credibility: -18, business: 8 } }
           ]
         }
       ]
@@ -180,162 +185,165 @@ const GAME_DATA = {
       id: "ep2",
       no: "第二期",
       title: "本报印刷厂停工了",
-      day: "星期一",
+      day: "星期四",
       time: "07:40",
       intro: [
-        "报社为了省钱，去年把夜班印刷外包给一家集团旗下的印务中心，只留下十二名老工人和那台 1970 年代的轮转机。",
-        "工会要求加薪一成五，否则今晚夜班停印。而你是他们的老板，也是全城唯一会报道这件事的报纸。",
-        "罢工的带头人，是跟了你父亲三十年的老师傅。"
+        "十二名印刷工坐在车间门口。带头的老师傅已经在这里干了三十年。",
+        "「小老板，工资加一成五，谈不下来，今晚就不印了。」去年报社为省开支把夜班外包，只留下这十二个人和一台老轮转机。",
+        "周姨把你拉到一边：「纸价已经涨了三成。你先看看账，别急着答应。」今天的新闻发生在你自己的报社。"
       ],
       steps: [
         {
           type: "topic",
-          title: "议程设置 · 今天的头版，写谁？",
-          hint: "这一次，新闻当事人和新闻生产者是同一个人。",
+          title: "议程设置 · 我们要报道自己吗？",
+          hint: "编辑部正在等你决定，是否把印刷厂的事情放上头版。",
           options: [
             {
               id: "t1",
-              label: "《本报印刷厂工人投票决定停工：他们要求什么》",
+              label: "本报十二名印刷工决定停工，要求加薪15%",
               angle: "自我报道",
               delta: { credibility: 8, independence: 6, influence: 6, business: -8, social: 6 },
-              bubble: { speaker: "老李", text: "报纸报道自己的工厂，是应该的。但读者会盯着看，你是不是在替自己说话。" }
+              bubble: { speaker: "老李", text: "写可以。不过到时候读者问起来，你这个老板也得接受采访。" }
             },
             {
               id: "t2",
-              label: "《雾津印刷业萎缩，十二个人的手艺正在消失》",
+              label: "夜班外包之后，雾津的老印刷厂还剩多少生意？",
               angle: "产业变迁",
               delta: { humanity: 5, business: 4, influence: -4, independence: -4, social: 4 },
-              bubble: { speaker: "周姨", text: "这样写，体面一些。" }
+              bubble: { speaker: "周姨", text: "不止咱们一家厂这样。要写的话，把另外几家也问问。" }
             },
             {
               id: "t3",
-              label: "《如果明天没有〈雾津日报〉：一座城市的信息空白》",
+              label: "如果明天没有《雾津日报》",
               angle: "公共议题",
               delta: { influence: 8, business: 4, humanity: -7, independence: -6, social: 6 },
-              bubble: { speaker: "老陈", text: "这个角度有力，但它把工人写成了威胁这座城市的人。" }
+              bubble: { speaker: "老陈", text: "那也得写清楚为什么没有。总不能让工人替咱们背锅。" }
             }
           ]
         },
         {
           type: "frame",
-          title: "新闻框架 · 这是一场劳资纠纷，还是一场经营危机？",
-          hint: "同一件事，框架决定了读者该怪谁。",
+          title: "新闻框架 · 先听谁说？",
+          hint: "工会和报社管理层对停工有不同的解释。你想从哪一方的处境写起？",
           options: [
             {
               id: "f1",
-              name: "劳资框架",
-              question: "工资、工时、通胀——这十二个人为什么要求加薪？",
-              highlight: "工人诉求、三十年工龄、实际购买力",
-              downplay: "报社的亏损与纸张成本",
+              name: "工人的工资单",
+              question: "为什么他们要求加薪15%？",
+              highlight: "工资、工时、实际购买力",
+              downplay: "报社经营压力",
               delta: { humanity: 9, independence: 6, business: -8, economic: -10 },
-              bubble: { speaker: "阿美", text: "写这个框架，就得顺带披露高管薪酬。而高管，就是你。" }
+              bubble: { speaker: "阿美", text: "那我也得问问管理层的工资和分红。老板，你到时候可别躲着我。" }
             },
             {
               id: "f2",
-              name: "公共设施框架",
-              question: "如果报纸停印，这座城市会失去什么？",
-              highlight: "停印的公共代价、读者的知情权",
-              downplay: "工人诉求本身的正当性",
+              name: "明天的空报摊",
+              question: "如果报纸停印，哪些人会受到影响？",
+              highlight: "公共信息服务、读者需求",
+              downplay: "工会的具体诉求",
               delta: { influence: 8, business: 3, humanity: -6, social: 8 },
-              bubble: { speaker: "老李", text: "这个框架安全，也很容易让读者站到我们这边。" }
+              bubble: { speaker: "老李", text: "学校、医院，还有那些每天来刊公告的人，都得提前打声招呼。" }
             },
             {
               id: "f3",
-              name: "经营框架",
-              question: "纸价涨了三成，报社的钱还能撑多久？",
-              highlight: "成本、外包、行业衰退",
-              downplay: "劳动关系与人的处境",
+              name: "报社的账本",
+              question: "为什么报社连加薪都这么困难？",
+              highlight: "纸张成本、外包费用、经营收入",
+              downplay: "工人的个人处境",
               delta: { business: 8, credibility: 3, humanity: -8, economic: 10 },
-              bubble: { speaker: "周姨", text: "把账摆出来，大家就都理解了。" }
+              bubble: { speaker: "周姨", text: "账本在我办公室。你们看可以，别把顺序弄乱了，我下午还得用。" }
             }
           ]
         },
         {
           type: "headline",
-          title: "标题三版 · 见报的是哪一句？",
-          hint: "同一篇稿子，三个标题，三个不同的责任人。",
+          title: "标题三版 · 头版上写什么？",
+          hint: "排字工送来了三版标题，等你确认。",
           options: [
             {
               id: "h1",
-              label: "本报十二名印刷工停工  要求加薪一成五",
+              label: "本报十二名印刷工拟停工，要求加薪15%",
               style: "信息型",
               delta: { credibility: 9, influence: 2, business: -3 },
-              bubble: { speaker: "老李", text: "五个 W 都在。虽然读者一看就知道，这是老板在写自己。" }
+              bubble: { speaker: "老李", text: "就这样也行。把工会和咱们的回应都放进去。" }
             },
             {
               id: "h2",
-              label: "三十年老师傅：我把一辈子留在了那台机器上",
+              label: "在同一台印刷机旁工作了三十年的人",
               style: "人物型",
               delta: { influence: 7, humanity: 7, credibility: -5 },
-              bubble: { speaker: "阿美", text: "这个标题，会有人哭。" }
+              bubble: { speaker: "阿美", text: "老师傅给我看了他刚来报社时的照片。那时候他比咱们小周还年轻呢。" }
             },
             {
               id: "h3",
-              label: "明天可能没有报纸",
+              label: "明天，你可能买不到《雾津日报》",
               style: "悬念型",
               delta: { influence: 10, business: 6, credibility: -9, humanity: -3 },
-              bubble: { speaker: "林", text: "谁让报纸没有了？主语省掉以后，读者会自己填空——通常填错。" }
+              bubble: { speaker: "林", text: "下面最好跟一行副标题。不然读者还以为咱们要倒闭了。" }
             }
           ]
         },
         {
           type: "reporter",
-          title: "记者委派 · 谁去写自己家的事？",
-          hint: "老陈和工会的人一起喝过酒。这件事，你最好先知道。",
+          title: "记者委派 · 谁来采访自己人？",
+          hint: "老陈和印刷厂的工人私交不错，小周则更熟悉报社的经营资料。",
           options: [
             {
               id: "r1", name: "小周", role: "数据记者",
-              specialty: "报社真实账本、外包合同里的异常条款",
+              specialty: "工资单、财务账簿、外包合同",
               delta: { credibility: 7, independence: 5, influence: 2, humanity: -5 },
-              bubble: "这份合同，数字不对劲。"
+              bubble: "我想看看去年签的外包合同。周姨，你那儿应该有原件吧？"
             },
             {
               id: "r2", name: "阿美", role: "情感叙事记者",
-              specialty: "老师傅的手、那台机器、十二个人的家庭",
+              specialty: "老工人的经历及家庭生活",
               delta: { humanity: 8, influence: 6, credibility: -6 },
-              bubble: "他们不是在闹，他们是在害怕。"
+              bubble: "老师傅答应中午带我去他家。他老婆以前也在咱们厂里干过。"
             },
             {
               id: "r3", name: "老陈", role: "调查记者",
-              specialty: "外包合同背后的集团，以及谁在从中获利",
+              specialty: "外包企业及合同背后的利益关系",
               delta: { independence: 10, influence: 7, credibility: 2, cash: -18 },
-              bubble: "我查下去，可能查出来的是我们自己。"
+              bubble: "先说好啊，这次要是查到咱们自己头上，你可别嫌我多事。"
             }
           ]
         },
         {
           type: "pressure",
-          title: "压力 · 广告部转来一张便条",
+          title: "压力 · 广告部的便条",
+          channel: "书面便条",
           from: "雾津最大的连锁商超",
           role: "季度投放占报社收入四成",
-          content: "如果贵报刊登印刷厂停工的消息，我们下季度的投放，可能要重新考虑。",
+          content: "广告部转来便条：「若贵报公开刊登印刷厂的劳资争议，我方将重新评估下季度的广告投放。」周姨在下方补了一行：下季度的合同还没签。",
           options: [
-            { id: "p1", label: "照办，淡化处理", delta: { cash: 20, independence: -12, economic: 6 } },
-            { id: "p2", label: "拒绝", delta: { cash: -18, independence: 8, influence: 3 } },
-            { id: "p3", label: "反问：贵报的读者，也是工人", delta: { credibility: 5, cash: -8, independence: 3 } }
+            { id: "p1", label: "「把停工的消息往后放一放，头版换一条。」", delta: { cash: 20, independence: -12, economic: 6 } },
+            { id: "p2", label: "「告诉他们，广告合同不能决定我们写什么。」", delta: { cash: -18, independence: 8, influence: 3 } },
+            { id: "p3", label: "「他们的员工也是本报读者。问问他们为什么反对报道。」", delta: { credibility: 5, cash: -8, independence: 3 } }
           ]
         },
         {
           type: "pressure",
-          title: "压力 · 家族董事会的电话",
+          title: "压力 · 家里来电话了",
           from: "报社董事会（你的两位叔伯）",
           role: "家族股东",
-          content: "家丑不可外扬。你要闹到全城都知道，印刷厂的工人是我们养着的吗？",
+          content: "「你父亲还在医院呢。厂里有什么不满意的，可以关起门来谈。哪有把自己的事写给全城人看的道理？老李在不在？你让他接电话。」",
           options: [
-            { id: "p1", label: "服从", delta: { cash: 12, independence: -10, economic: 6 } },
-            { id: "p2", label: "顶住", delta: { independence: 8, business: -8, influence: 4 } },
-            { id: "p3", label: "把董事会分歧本身写成报道", delta: { independence: 10, credibility: -3, influence: 6 } }
+            { id: "p1", label: "「我知道了，稿子先不发。」", delta: { cash: 12, independence: -10, economic: 6 } },
+            { id: "p2", label: "「工资可以另外谈。报道的事，我和编辑部决定。」", delta: { independence: 8, business: -8, influence: 4 } },
+            { id: "p3", label: "「既然董事会有意见，我会把你们的说法也写进报道。」", delta: { independence: 10, credibility: -3, influence: 6 } }
           ]
         },
         {
           type: "twist",
-          title: "反转 · 老师傅的那份文件",
-          content: "罢工前夜，老师傅私下找到你。你父亲当年为保住这台印刷机，向某家集团借过一笔钱，签了一份「优先印务」条款。外包不是经营不善，是一笔人情债。他愿意把文件交给你——条件是明天的头版上，不要出现他的名字。",
+          title: "反转 · 老师傅带来的信封",
+          from: "印刷厂老师傅",
+          preview: "一份旧借款合同，或许能够解释去年的印刷外包。提供者要求匿名。",
+          content: "老师傅等其他人走了以后，单独来找你。\n「去年为什么把夜班包出去，你爸跟你说过没有？」\n他从工作服的内袋里拿出几张纸。\n当年，为了保住报社的印刷设备，你父亲曾向一家集团借款。合同中附带一项条件：该集团旗下企业享有优先承接报社印务的权利。\n「你爸那时候也不容易。可这事不弄明白，咱们今天还得吵工资，明天还得吵。」\n他把文件推到你面前。\n「东西给你。就是别写我的名字，我还差几年才退休。」",
           options: [
-            { id: "w1", label: "登报道，隐去他的姓名", note: "保护信源，但读者会问：为什么最关键的那个人是匿名的", delta: { credibility: 10, independence: 8, humanity: 8, influence: -8 } },
-            { id: "w2", label: "登报道，公开姓名与文件", note: "最彻底，也最残忍：他会丢掉工作", delta: { influence: 14, credibility: 6, independence: 10, humanity: -14, cash: -10 } },
-            { id: "w3", label: "不登，私下与工会谈条件", note: "报纸和工人都保住了，但这一次你选择了自我审查", delta: { cash: 15, business: 8, independence: -16, credibility: -8, influence: -10 } },
-            { id: "w4", label: "把文件交给竞争对手", note: "自己干净了。可这份文件，会落在谁手里？", delta: { influence: 8, independence: -10, credibility: -4, business: 3 }, flag: "fileToRival" }
+            { id: "w1", label: "刊登合同相关内容，不公开老师傅的身份。", note: "保护提供者身份，读者无法直接了解文件的完整来源。", delta: { credibility: 10, independence: 8, humanity: 8, influence: -8 } },
+            { id: "w2", label: "刊登合同原件，同时公开提供者姓名。", note: "公开完整信源信息，但违背老师傅此前提出的匿名条件。", delta: { influence: 14, credibility: 6, independence: 10, humanity: -14, cash: -10 } },
+            { id: "w3", label: "暂不刊登，先拿着文件与工会和董事会谈判。", note: "将解决劳资纠纷置于公开报道之前。", delta: { cash: 15, business: 8, independence: -16, credibility: -8, influence: -10 } },
+            { id: "w4", label: "把文件交给另一家报社。", note: "由其他媒体处理报道，本报不再掌握后续发表过程。", delta: { influence: 8, independence: -10, credibility: -4, business: 3 }, flag: "fileToRival" }
           ]
         }
       ]
@@ -346,174 +354,177 @@ const GAME_DATA = {
       id: "ep3",
       no: "第三期",
       title: "第三码头，二十七个人",
-      day: "星期四",
+      day: "星期五",
       time: "08:10",
       intro: [
-        "自九月起，第三码头有二十七名装卸工出现相似的呼吸道与神经系统症状，两人已无法工作。",
-        "市卫生局称「与工作环境无关，属季节性流感并发症」。一名在港口诊所工作的医生匿名联系报社，说他上报的病例数被要求「重新归类」。",
-        "你手上有一个随时可能撤回授权的信源、一份采样日期在三个月前的「初步报告」，和二十七个还在咳嗽的人。"
+        "老陈一早带来港口诊所医生托人送来的材料。从九月起，第三码头有二十七名工人陆续出现相似症状，两人已无法继续工作。",
+        "卫生局说是季节性流感，与码头作业无关。医生说他上报后被要求重新分类，但不愿具名，也不愿见其他记者。",
+        "老陈翻开初步检测报告：「就给了这些。你看看，够不够做一篇？」"
       ],
       steps: [
         {
           type: "topic",
-          title: "议程设置 · 二十七个病人，写哪一个角度？",
-          hint: "这一期，最难的读者不是官方，是那些不想被写出来的人。",
+          title: "议程设置 · 第三码头出了什么事？",
+          hint: "目前掌握的材料尚不足以确定疾病原因，但已经有工人因此无法工作。",
           options: [
             {
               id: "t1",
-              label: "《第三码头二十七人同症：一次尚未命名的疾病》",
+              label: "第三码头27名工人出现相似症状，病因不明",
               angle: "公共卫生",
               delta: { credibility: 6, humanity: 6, influence: 5, business: -5 },
-              bubble: { speaker: "林", text: "「同症」是我们能确认的。「同一种病」，还不是。" }
+              bubble: { speaker: "林", text: "可以写他们出现了相似的症状。但还不能说他们得的是同一种病。" }
             },
             {
               id: "t2",
-              label: "《谁在删掉这些病历？》",
+              label: "第三码头的病例，为什么被重新分类？",
               angle: "权力监督",
               delta: { independence: 8, influence: 8, credibility: -4, business: -6, social: 6 },
-              bubble: { speaker: "老陈", text: "这个问题问得好。但我们只有一个信源，撑不起一个指控。" }
+              bubble: { speaker: "老陈", text: "我想再找医生问问。让他改分类的人，到底是谁？" }
             },
             {
               id: "t3",
-              label: "《如果码头停摆，雾津的冬天怎么过》",
+              label: "如果第三码头停工，雾津的冬天怎么过？",
               angle: "城市生计",
               delta: { business: 7, influence: 6, humanity: -8, economic: 6 },
-              bubble: { speaker: "周姨", text: "供暖的煤还在船上。这个角度，是替全城人问的。" }
+              bubble: { speaker: "周姨", text: "过冬的煤还在船上。第三码头要是关了，得问问哪里还能卸货。" }
             }
           ]
         },
         {
           type: "frame",
-          title: "新闻框架 · 这是一场疾病，一次隐瞒，还是一场停摆？",
-          hint: "你选的框架，决定了读者先同情谁。",
+          title: "新闻框架 · 接下来查什么？",
+          hint: "记者需要一个明确的调查方向。",
           options: [
             {
               id: "f1",
-              name: "公共卫生框架",
-              question: "这些症状从哪里来，会不会扩散？",
-              highlight: "病例分布、症状、可能的暴露源",
-              downplay: "信息是否被压制、谁该负责",
+              name: "二十七份病历",
+              question: "这些工人的患病经历有什么共同点？",
+              highlight: "症状、病例分布、潜在暴露因素",
+              downplay: "病例上报与行政责任",
               delta: { credibility: 8, humanity: 5, influence: 3, business: -4 },
-              bubble: { speaker: "小周", text: "按作业班次、货种、风向排一遍，能看出点东西。" }
+              bubble: { speaker: "小周", text: "我要他们的作业班次和卸过的货。光拿二十七份病历，恐怕看不出来什么。" }
             },
             {
               id: "f2",
-              name: "权力监督框架",
-              question: "谁要求把病例「重新归类」？",
-              highlight: "上报流程异常、信息压制、责任链",
-              downplay: "「尚未确诊」这一事实",
+              name: "被改动的病例记录",
+              question: "为什么医生被要求重新分类？",
+              highlight: "上报流程、行政指令、责任关系",
+              downplay: "疾病诊断及医学解释",
               delta: { independence: 10, influence: 8, credibility: -6, business: -6, social: 10 },
-              bubble: { speaker: "老李", text: "这个框架会有人叫好，也会有人说你在造谣。你要确定，手里的东西够。" }
+              bubble: { speaker: "老李", text: "医生说有人让他改。有没有文件？哪怕再找一个在场的人也好。" }
             },
             {
               id: "f3",
-              name: "城市生计框架",
-              question: "如果码头停下来，这个冬天怎么办？",
-              highlight: "供暖煤、粮食、渔获的连锁反应",
-              downplay: "病人的具体面孔",
+              name: "雾津的冬季供应",
+              question: "如果码头暂停作业，城市如何应对？",
+              highlight: "煤炭、粮食、港口运营",
+              downplay: "患病工人的个人经历",
               delta: { business: 8, influence: 5, humanity: -9, economic: 8, social: -6 },
-              bubble: { speaker: "周姨", text: "这才是头版该有的分量。" }
+              bubble: { speaker: "周姨", text: "咱们去问问煤炭公司吧。别等哪天暖气真停了，才想起来做这条新闻。" }
             }
           ]
         },
         {
           type: "headline",
-          title: "标题三版 · 三个标题，三种立场",
-          hint: "标题是最短的社论。",
+          title: "标题三版 · 这几个字能印吗？",
+          hint: "稿件还存在未核实的信息。请确认今天的标题。",
           options: [
             {
               id: "h1",
-              label: "第三码头二十七名工人出现同种症状  卫生局称与工作环境无关",
+              label: "第三码头27名工人出现相似症状，卫生局否认与作业环境有关",
               style: "并列型",
               delta: { credibility: 9, influence: 1 },
-              bubble: { speaker: "老李", text: "两个说法并列，谁也没被冤枉。就是……可能没人愿意点开。" }
+              bubble: { speaker: "老李", text: "有点长，先拿去看看能不能排得下。" }
             },
             {
               id: "h2",
-              label: "「我们把名字报上去了，然后名单就变短了」",
+              label: "「我们把病例报上去了，后来分类就变了」",
               style: "引语型",
               delta: { influence: 7, humanity: 8, credibility: -6 },
-              bubble: { speaker: "林", text: "用一句匿名的话做标题。读者会记住，但这句话我们核不了。" }
+              bubble: { speaker: "林", text: "这是医生的原话吗？把采访记录拿给我看看。" }
             },
             {
               id: "h3",
-              label: "雾津的冬天，可能等不来那批煤",
+              label: "第三码头若停工，过冬的煤从哪里来？",
               style: "后果型",
               delta: { influence: 9, business: 5, humanity: -9 },
-              bubble: { speaker: "阿美", text: "那二十七个人，变成「那批煤」后面的背景了。" }
+              bubble: { speaker: "阿美", text: "那二十七个人呢？正文里总得留点地方写他们吧。" }
             }
           ]
         },
         {
           type: "reporter",
-          title: "记者委派 · 谁去查这二十七个病例？",
-          hint: "这一期，时间就是风险。",
+          title: "记者委派 · 让谁接手调查？",
+          hint: "付印之前，记者能用于调查的时间已经不多了。",
           options: [
             {
               id: "r1", name: "小周", role: "数据记者",
-              specialty: "病例地理分布、作业记录、风向与货种",
+              specialty: "病例分布、作业记录、风向与货种",
               delta: { credibility: 9, influence: 4, humanity: -4 },
-              bubble: "给我三天，我能画出一张图。"
+              bubble: "给我三天，我应该能把这些人的作业记录都对一遍。今天？今天只能先查一部分。"
             },
             {
               id: "r2", name: "阿美", role: "情感叙事记者",
-              specialty: "病人和他们的家庭",
+              specialty: "患病工人与家属采访",
               delta: { humanity: 9, influence: 7, credibility: -7 },
-              bubble: "有个人咳了四个月，他女儿还在等他下班。"
+              bubble: "我约到了两个不能上班的工人。一个只肯在家见我，问我带不带相机。"
             },
             {
               id: "r3", name: "老陈", role: "调查记者",
-              specialty: "卫生局与港务集团之间的往来",
+              specialty: "卫生局和港务集团的内部关系",
               delta: { independence: 9, influence: 6, credibility: -3, cash: -20 },
-              bubble: "他们的会议记录，不会自己长脚跑掉。"
+              bubble: "卫生局有个以前跟我打过交道的人。碰碰运气吧，他最近不怎么接我的电话。"
             }
           ]
         },
         {
           type: "pressure",
-          title: "压力 · 港务集团的法务电话",
+          title: "压力 · 港务集团的律师",
           from: "雾津港务集团",
           role: "本期最大广告主",
-          content: "在确诊之前，任何报道都是对雾津经济的伤害。我们希望贵报慎重。",
+          content: "「我是港务集团法务部的。目前没有医学证据表明这些病例与港口作业有关。若贵报刊登未经证实的指控，我方保留追究法律责任的权利。广告部也托我问一句，明年的合作方案是不是还没送过来？」",
           options: [
-            { id: "p1", label: "淡化处理", delta: { cash: 25, independence: -14, humanity: -8, economic: 8 } },
-            { id: "p2", label: "硬顶，照原样发", delta: { cash: -25, independence: 12, influence: 5 } },
-            { id: "p3", label: "照登，同时在同一版刊登集团声明", delta: { credibility: 8, cash: -12, independence: 4 } }
+            { id: "p1", label: "「明白。我们会缩减涉及贵集团的报道内容。」", delta: { cash: 25, independence: -14, humanity: -8, economic: 8 } },
+            { id: "p2", label: "「如果稿件有事实错误，欢迎指出。其他的，我们自己决定。」", delta: { cash: -25, independence: 12, influence: 5 } },
+            { id: "p3", label: "「请把贵集团的回应发过来，我们会一并刊登。」", delta: { credibility: 8, cash: -12, independence: 4 } }
           ]
         },
         {
           type: "pressure",
-          title: "压力 · 卫生局的「合作」",
+          title: "压力 · 一份独家，附带一个条件",
           from: "市卫生局新闻科",
           role: "官方信源",
-          content: "我们可以把完整的检测数据给你，独家。条件是，发稿前让我们看一眼。",
+          content: "「完整的检测材料可以给贵报，别家目前还没有。不过涉及医学专业问题，我们也怕记者写错。稿子出来以后先发我们看看。对双方都好，你说是不是？」",
           options: [
-            { id: "p1", label: "接受", delta: { influence: 14, independence: -18, credibility: -6 } },
-            { id: "p2", label: "拒绝", delta: { independence: 10, influence: -4 } },
-            { id: "p3", label: "反提：数据同时公开，我们同步发", delta: { credibility: 9, influence: 6, independence: 4 } }
+            { id: "p1", label: "「可以，稿子写好以后我会送过去。」", delta: { influence: 14, independence: -18, credibility: -6 } },
+            { id: "p2", label: "「专业问题可以请你们核实，稿件不会提前送审。」", delta: { independence: 10, influence: -4 } },
+            { id: "p3", label: "「既然是完整的数据，为什么不同时向其他媒体公开呢？」", delta: { credibility: 9, influence: 6, independence: 4 } }
           ]
         },
         {
           type: "pressure",
-          title: "压力 · 一位家属在楼下等你",
+          title: "压力 · 楼下有人找你",
+          channel: "当面来访",
           from: "码头工人老吴的妻子",
           role: "报道对象家属",
-          content: "求你别写我丈夫的名字。他还要回去上班，孩子还在上学。",
+          content: "「我丈夫姓吴，在第三码头干活。老板，我就求你一件事，别把他的名字登出来。厂里的人都认得他。等身体好一点，他还得回去上班。孩子也还在念书呢。」",
           options: [
-            { id: "p1", label: "隐去姓名", delta: { humanity: 10, influence: -4 } },
-            { id: "p2", label: "使用全名", delta: { influence: 6, humanity: -12 } },
-            { id: "p3", label: "只写群体，不写个人", delta: { humanity: 2, influence: -2 } }
+            { id: "p1", label: "使用化名，不公开老吴的真实姓名。", delta: { humanity: 10, influence: -4 } },
+            { id: "p2", label: "保留实名采访内容，使用老吴的全名。", delta: { influence: 6, humanity: -12 } },
+            { id: "p3", label: "删除老吴的个人经历，仅报道工人群体的情况。", delta: { humanity: 2, influence: -2 } }
           ]
         },
         {
           type: "twist",
-          title: "反转 · 撤回的信源，与一份旧报告",
-          content: "付印前，匿名医生撤回授权：「如果被发现，我的执照就没了。」同一时间，卫生局送来一份「初步检测报告」，结论是未发现共同暴露源——但采样日期是三个月前，采样点只有两个。",
+          title: "反转 · 医生反悔了",
+          from: "匿名医生与卫生局",
+          preview: "医生撤回授权。卫生局提交的检测报告使用的是三个月前的采样结果。",
+          content: "付印前，老陈接到了医生的电话。\n「陈记者，上次跟你说的那些话，别登了。」\n「不写名字也不行。他们知道诊所里有几个人能接触到那些记录。我还有执照，还有工作。」\n电话挂断后，卫生局的回函正好送到。\n报告的结论是：未发现共同环境暴露源。\n林翻到附件。\n「你们看一下采样日期。」\n「三个月前。还有，采样点一共只有两个。」\n楼下又打来电话，问今天几点开印。",
           options: [
-            { id: "w1", label: "只写已确认的事实，疑点用问句呈现", note: "每个字都站得住；但可能被读成「什么都没说」", delta: { credibility: 12, influence: 3, humanity: 2 } },
-            { id: "w2", label: "以匿名医生为核心信源，隐去可识别细节", note: "最有力量，也最脆弱", delta: { influence: 13, independence: 8, credibility: -10 } },
-            { id: "w3", label: "压一天，去拿第二个信源", note: "处方记录、殡葬数据、工人自述", delta: { credibility: 14, influence: -10, cash: -8 } },
-            { id: "w4", label: "接受「先看稿」，换那份独家数据", note: "本期最贵的诱惑", delta: { influence: 12, independence: -16, credibility: -8, cash: 15 } }
+            { id: "w1", label: "保留已经确认的病例信息，把尚未解决的问题列出来。", note: "按时报道，但暂时不能给出明确的病因和责任结论。", delta: { credibility: 12, influence: 3, humanity: 2 } },
+            { id: "w2", label: "保留医生提供的消息，隐去可能暴露其身份的细节。", note: "报道将继续依赖已经撤回授权的匿名信源。", delta: { influence: 13, independence: 8, credibility: -10 } },
+            { id: "w3", label: "把报道推迟一天，再找其他信源核实。", note: "争取更多调查时间，但无法保证获得进一步证据。", delta: { credibility: 14, influence: -10, cash: -8 } },
+            { id: "w4", label: "接受卫生局的提前审稿条件，换取完整检测数据。", note: "有机会获得更多资料，但卫生局将参与发稿前的审阅。", delta: { influence: 12, independence: -16, credibility: -8, cash: 15 } }
           ]
         }
       ]
